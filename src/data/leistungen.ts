@@ -150,7 +150,7 @@ export const LEISTUNGEN: Leistung[] = [
       { titel: "Weiterentwicklung", beschreibung: "Bestehende Anwendungen modernisieren, aufräumen und mit Tests absichern, statt sie neu zu schreiben." },
     ],
     technologien: ["React", "Next.js", "Vue.js", "Angular", "Node.js", "Laravel", "TypeScript", "TailwindCSS", "MySQL", "PostgreSQL", "Cypress"],
-    workshopSlugs: ["react-basics", "nextjs-fullstack", "vue-basics", "laravel", "cypress-testing"],
+    workshopSlugs: ["react-basics", "react-advanced", "nextjs-fullstack", "vue-basics", "vue-advanced", "nuxt-fullstack", "laravel", "cypress-testing"],
     // @todo Antworten mit "[Bitte ergänzen]" vor dem Livegang ausfüllen.
     faq: [
       {

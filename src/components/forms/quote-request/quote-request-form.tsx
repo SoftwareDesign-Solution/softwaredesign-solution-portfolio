@@ -18,6 +18,7 @@ import { FormProvider, SubmitHandler, useForm, useWatch } from "react-hook-form"
 import { createQuoteRequest } from "@/app/actions/create-quote-request";
 import { type CreateQuoteRequestData, createQuoteRequestFormSchema, type QuoteRequestFormData } from "@/schemas/quote-request.schema";
 import { WorkshopFormProps } from "@/types/workshop-props";
+import { getPreselectedTermin } from "@/utils/get-preselected-termin";
 import { zaehleThemen } from "@/utils/themen-auswahl";
 
 import MobileSubmitBar from "../shared/mobile-submit-bar";
@@ -30,7 +31,6 @@ import ExtrasSection from "../shared/sections/extras-section";
 import ParticipantStepperSection from "../shared/sections/participant-stepper-section";
 import SummarySection from "../shared/sections/summary-section";
 import TurnstileWidgetSection from "../shared/sections/turnstile-widget-section";
-import SubmitFooter from "../shared/submit-footer";
 import { getQuoteRequestFormDefaultValues } from "./quote-request-form-default-values";
 import { quoteRequestErrorMessage, quoteRequestSuccessMessage } from "./quote-request-form-status-messages";
 import TopicSelectionSection from "./sections/topics-selection-section";
@@ -60,7 +60,7 @@ export default function QuoteRequestForm({
     const agenda = workshop.agenda ?? [];
 
     const methods = useForm<QuoteRequestFormData>({
-        defaultValues: getQuoteRequestFormDefaultValues(),
+        defaultValues: getQuoteRequestFormDefaultValues(true, getPreselectedTermin(workshop.termine)),
         resolver: zodResolver(
             createQuoteRequestFormSchema(
                 hasAppointments,
@@ -232,19 +232,14 @@ export default function QuoteRequestForm({
                         {/* Turnstile */}
                         <TurnstileWidgetSection turnstileRef={turnstileRef} />
 
-                        {/* Submit Footer */}
-                        <SubmitFooter
-                            hint="Unverbindlich anfordern · Angebot kommt per E-Mail"
-                            buttonLabel="Angebot anfordern"
-                            className="max-md:hidden"
-                        />
                         
                     </div>
 
-                    {/* Feste Fußleiste mit Gesamtsumme (nur mobil) — muss letztes Kind im <form> bleiben */}
+                    {/* Feste Fußleiste mit Gesamtsumme — muss letztes Kind im <form> bleiben */}
                     <MobileSubmitBar 
                         workshop={workshop} 
                         buttonLabel="Angebot anfordern" 
+                        hint="Unverbindlich anfordern · Angebot kommt per E-Mail"
                         totalLabel={themenumfang?.angepasst ? "Gesamt (vorläufig)" : undefined}
                     />
 

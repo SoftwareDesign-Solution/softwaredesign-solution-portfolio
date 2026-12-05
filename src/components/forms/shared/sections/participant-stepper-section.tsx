@@ -68,8 +68,10 @@ export default function ParticipantStepperSection({
 
             <div className="flex flex-wrap items-center gap-3.5">
 
-                <Button type="button" variant="muted" size="icon" onClick={() => stepParticipants(-1)}>
-                    -
+                <Button type="button" variant="muted" size="icon" className="h-11! w-11!" aria-label="Teilnehmerzahl verringern" onClick={() => stepParticipants(-1)}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                        <path d="M5 12h14" />
+                    </svg>
                 </Button>
 
                 {/* Teilnehmeranzahl */}
@@ -78,12 +80,14 @@ export default function ParticipantStepperSection({
                     min={1}
                     max={20}
                     step="any"
-                    className="w-20! text-center"
+                    className="h-11! w-20! text-center tabular-nums"
                     {...register("teilnehmerzahl", { required: true, min: 1, max: 20, valueAsNumber: true })}
                 />
                 
-                <Button type="button" variant="muted" size="icon" onClick={() => stepParticipants(1)}>
-                    +
+                <Button type="button" variant="muted" size="icon" className="h-11! w-11!" aria-label="Teilnehmerzahl erhöhen" onClick={() => stepParticipants(1)}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
                 </Button>
 
                 <span className="basis-full ml-2 text-[13px] text-muted md:ml-2 md:basis-auto">

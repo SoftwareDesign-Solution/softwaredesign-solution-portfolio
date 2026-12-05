@@ -11,10 +11,13 @@ import { type QuoteRequestFormData } from "@/schemas/quote-request.schema";
  * Liefert die leeren Initialwerte für das Angebotsanfrage-Formular (react-hook-form `defaultValues`).
  * `termin: null` erlaubt das Absenden auch ohne Terminauswahl (bei Workshops ohne Termine).
  *
+ * @param hasAppointments - Ob der Workshop Termine hat
+ * @param termin - Vorausgewählter Termin, z.B. aus {@link getPreselectedTermin}
  * @returns Die Default-Werte für {@link QuoteRequestFormData}
  */
 export function getQuoteRequestFormDefaultValues(
     hasAppointments = true,
+    termin: QuoteRequestFormData["termin"] = null,
 ):
     QuoteRequestFormData {
     return {
@@ -35,7 +38,7 @@ export function getQuoteRequestFormDefaultValues(
         consent: false,
         nachricht: "",
         teilnehmerzahl: 1,
-        termin: null,
+        termin,
         terminNachAbsprache: !hasAppointments,
         themenAbgewaehlt: [],
         turnstile: {

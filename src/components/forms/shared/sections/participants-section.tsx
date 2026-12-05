@@ -83,7 +83,7 @@ export default function ParticipantsSection({
     return (
         <section className="mb-8">
         
-            <SectionHeading num={num} title="Teilnehmer:innen" subtitle={`${fields.length} Teilnehmer im Workshop`} />
+            <SectionHeading num={num} title="Teilnehmer:innen" subtitle={`${fields.length} ${fields.length === 1 ? "Person" : "Personen"} im Workshop`} />
 
             <div className="flex flex-col gap-3">
 

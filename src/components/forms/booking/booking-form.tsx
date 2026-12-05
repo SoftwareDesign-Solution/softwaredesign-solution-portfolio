@@ -19,6 +19,7 @@ import { checkGutschein } from "@/app/actions/check-gutschein";
 import { createBooking } from "@/app/actions/create-booking";
 import { type BookingFormData, BookingFormInput, bookingFormSchema, type CreateBookingData } from "@/schemas/booking.schema";
 import { WorkshopFormProps } from "@/types/workshop-props";
+import { getPreselectedTermin } from "@/utils/get-preselected-termin";
 
 import MobileSubmitBar from "../shared/mobile-submit-bar";
 import AppointmentSelectionSection from "../shared/sections/appointment-selection-section";
@@ -31,7 +32,6 @@ import ParticipantStepperSection from "../shared/sections/participant-stepper-se
 import ParticipantsSection from "../shared/sections/participants-section";
 import SummarySection from "../shared/sections/summary-section";
 import TurnstileWidgetSection from "../shared/sections/turnstile-widget-section";
-import SubmitFooter from "../shared/submit-footer";
 import { getBookingFormDefaultValues } from "./booking-form-default-values";
 import { bookingErrorMessage, bookingSuccessMessage } from "./booking-form-status-messages";
 
@@ -62,7 +62,7 @@ export default function BookingForm({
         null,
         BookingFormData
     >({
-        defaultValues: getBookingFormDefaultValues(),
+        defaultValues: getBookingFormDefaultValues(getPreselectedTermin(workshop.termine)),
         resolver: zodResolver(bookingFormSchema),
     });
 
@@ -228,17 +228,15 @@ export default function BookingForm({
                     {/* Turnstile */}
                     <TurnstileWidgetSection turnstileRef={turnstileRef} />
 
-                    {/* Submit Footer */}
-                    <SubmitFooter
-                        hint="Bitte füllen Sie alle Pflichtfelder aus und bestätigen Sie die Sicherheitsabfrage."
-                        buttonLabel="Verbindlich buchen"
-                        className="max-md:hidden"
-                    />
-
                     </div>
 
-                    {/* Feste Fußleiste mit Gesamtsumme (nur mobil) — muss letztes Kind im <form> bleiben */}
-                    <MobileSubmitBar workshop={workshop} buttonLabel="Verbindlich buchen" />
+                    {/* Feste Fußleiste mit Gesamtsumme — muss letztes Kind im <form> bleiben */}
+                    <MobileSubmitBar
+                        workshop={workshop}
+                        buttonLabel="Verbindlich buchen"
+                        discount={discount ? { amount: rabattAmount, label: discount.discountLabel } : undefined}
+                        hint="Bitte Pflichtfelder ausfüllen, AGB bestätigen und Sicherheitsabfrage lösen."
+                    />
 
                 </form>
             </FormProvider>

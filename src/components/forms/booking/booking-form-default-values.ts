@@ -10,9 +10,12 @@ import { type BookingFormInput } from "@/schemas/booking.schema";
 /**
  * Liefert die leeren Initialwerte für das Buchungsformular (react-hook-form `defaultValues`).
  *
+ * @param termin - Vorausgewählter Termin, z.B. aus {@link getPreselectedTermin}
  * @returns Die Default-Werte für {@link BookingFormInput}
  */
-export function getBookingFormDefaultValues():
+export function getBookingFormDefaultValues(
+    termin: BookingFormInput["termin"] = null,
+):
     BookingFormInput {
     return {
         abweichendeRechnungsadresse: false,
@@ -39,7 +42,7 @@ export function getBookingFormDefaultValues():
             },
         ],
         teilnehmerzahl: 1,
-        termin: null,
+        termin,
         turnstile: {
             token: "",
         },
