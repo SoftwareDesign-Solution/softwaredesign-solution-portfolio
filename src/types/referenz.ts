@@ -27,6 +27,20 @@ export interface ReferenzAbschnitt {
   aufzaehlung?: string[];
 }
 
+/** Eine Gruppe von Technologien, z. B. je Framework-Variante eines Projekts. */
+export interface ReferenzStackGruppe {
+  name: string;
+  technologien: string[];
+}
+
+/** Überblick oben auf der Detailseite: Überschrift, Fließtext und optional eine Funktionsliste daneben. */
+export interface ReferenzUeberblick {
+  titel: string;
+  absaetze: string[];
+  /** Optional, Funktionen des Projekts als Liste in einer Karte neben dem Text. */
+  funktionen?: string[];
+}
+
 /** Ein einzelnes Projekt innerhalb einer Kunden-Referenz. */
 export interface ReferenzProjektEintrag {
   slug: string;
@@ -40,12 +54,30 @@ export interface ReferenzProjektEintrag {
   jahr?: string;
   /** Optional, für Projekte mit umfangreichem oder ungewöhnlichem Tech-Stack. */
   stack?: string[];
+  /**
+   * Optional, gruppierter Tech-Stack für die Detailseite (ersetzt dort die Chip-Reihe aus `stack`).
+   * `stack` bleibt für die Übersicht erhalten.
+   */
+  stackGruppen?: ReferenzStackGruppe[];
+  /** Optional, Überschrift über `stackGruppen`. Standard: "Womit es gebaut ist." */
+  stackTitel?: string;
+  /** Optional, Überblick mit Funktionsliste oben auf der Detailseite. */
+  ueberblick?: ReferenzUeberblick;
   /** Optional, falls für dieses Projekt ein öffentliches GitHub-Repository verlinkt werden soll. */
   github?: string;
   /** Optional, eigene Rolle im Projekt, z. B. "Konzeption & Entwicklung" (Faktenzeile der Detailseite). */
   rolle?: string;
   /** Optional, Textabschnitte der Detailseite (Ausgangslage, Lösung, Ergebnis …). */
   abschnitte?: ReferenzAbschnitt[];
+  /**
+   * Optional, eigene Eckdaten der Detailseite statt der Standardwerte (Kunde, Branche, Zeitraum, Rolle).
+   * Sinnvoll bei eigenen Projekten, wo "Kunde: Eigene Projekte" wenig aussagt.
+   */
+  fakten?: { label: string; value: string }[];
+  /** Optional, Beschriftung des Buttons im Kopf der Detailseite. Standard: "Ähnliches Projekt anfragen". */
+  ctaText?: string;
+  /** Optional, Slugs der Workshops, in denen das Projekt eingesetzt wird; erscheinen als Karten auf der Detailseite. */
+  workshopSlugs?: string[];
   /**
    * Optional. Nur bei `true` bekommt das Projekt eine Detailseite unter
    * /referenzen/[slug] und in der Übersicht einen Link darauf. Ohne den Wert
