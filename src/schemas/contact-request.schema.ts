@@ -16,6 +16,21 @@ import { turnstileSchema } from "./shared/turnstile-schema";
 const MAX_MESSAGE_LENGTH = 4_000;
 const MIN_MESSAGE_LENGTH = 20;
 
+/** Mögliche Arten einer Anfrage; steuert im Formular Beispieltext und Button-Beschriftung. */
+export const ANFRAGE_ARTEN = ["projekt", "workshop", "beratung"] as const;
+
+/** Lesbare Bezeichnung je Anfrage-Art, z. B. für die Benachrichtigungs-E-Mail. */
+export const ANFRAGE_ART_LABELS: Record<(typeof ANFRAGE_ARTEN)[number], string> = {
+    beratung: "Beratung",
+    projekt: "Projekt",
+    workshop: "Workshop & Schulung",
+};
+
+/** Art der Anfrage: Pflichtfeld, im Formular mit „Projekt“ vorbelegt. */
+const requestTypeSchema = z.enum(ANFRAGE_ARTEN, {
+    error: "Bitte wählen Sie aus, worum es geht.",
+});
+
 /** Webseite des Anfragenden: frei, optional. */
 const websiteSchema = z
     .string()
@@ -52,6 +67,9 @@ const dataProcessingConsentSchema = z
 /** Kernfelder der Kontaktanfrage, unabhängig von Formular/E-Mail-Kontext */
 const contactRequestFields = {
     adresse: addressSchema,
+
+    anfrageArt:
+        requestTypeSchema,
 
     ansprechpartner:
         contactPersonSchema,

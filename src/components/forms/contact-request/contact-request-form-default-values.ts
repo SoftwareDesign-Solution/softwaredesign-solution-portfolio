@@ -24,6 +24,8 @@ export function getContactRequestFormDefaultValues():
             strasse: "",
         },
 
+        anfrageArt: "projekt",
+
         ansprechpartner: {
             anrede: "Keine Angabe",
             email: "",

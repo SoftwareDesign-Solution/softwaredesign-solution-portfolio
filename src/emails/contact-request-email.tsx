@@ -1,6 +1,6 @@
 import { Section, Text } from "react-email"
 
-import type { SendContactRequestEmailData } from "@/schemas/contact-request.schema";
+import { ANFRAGE_ART_LABELS, type SendContactRequestEmailData } from "@/schemas/contact-request.schema";
 
 import Heading from "./components/heading";
 import Layout from "./components/layout";
@@ -16,6 +16,7 @@ export default function ContactRequestEmail(props: SendContactRequestEmailData) 
             </Heading>
 
             <Table>
+                <Table.Row label="Art der Anfrage" value={ANFRAGE_ART_LABELS[props.anfrageArt]} />
                 <Table.Row label="Firma" value={props.adresse.firma} />
                 <Table.Row label="Vorname" value={props.ansprechpartner.vorname} />
                 <Table.Row label="Nachname" value={props.ansprechpartner.nachname} />
@@ -54,6 +55,7 @@ ContactRequestEmail.PreviewProps = {
         ort: "Musterstadt",
     },
     webseite: "https://www.beispiel.de",
+    anfrageArt: "projekt",
     bereitsKunde: true,
     ansprechpartner: {
         anrede: "Herr",

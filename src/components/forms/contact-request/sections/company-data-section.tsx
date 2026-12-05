@@ -12,6 +12,7 @@ import { type ContactRequestFormData } from "@/schemas/contact-request.schema";
 
 import AddressFields from "../../shared/address-fields";
 import Label from "../../shared/label";
+import SectionHeading from "../../shared/section-heading";
 import TextField from "../../shared/text-field";
 
 /**
@@ -25,16 +26,11 @@ export default function CompanyDataSection() {
         useFormContext<ContactRequestFormData>();
 
     return (
-        <section className="rounded-lg border border-border bg-white px-10 py-9 shadow-sm">
-            <h2 className="mb-2 text-xl font-bold leading-[1.1] tracking-[-0.8px] text-foreground md:text-3xl">
-                Unternehmensdaten
-            </h2>
+        <section>
+            <SectionHeading num="04" title="Unternehmen" />
 
-            <p className="mb-7 text-[13.5px] leading-[1.55] text-muted">
-                Die folgenden Daten werden für den
-                Schriftwechsel benötigt, beispielsweise für
-                Angebote, Rechnungen und
-                Verschwiegenheitsvereinbarungen.
+            <p className="-mt-2 mb-3.5 text-sm leading-[1.55] text-foreground">
+                Für Angebot, Rechnung und eine mögliche Verschwiegenheitsvereinbarung.
             </p>
 
             <AddressFields name="adresse" />

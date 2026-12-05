@@ -9,7 +9,7 @@
 import Link from "next/link";
 import { type TurnstileRef } from "nextjs-turnstile";
 import { type RefObject } from "react";
-import { Controller, useFormContext } from "react-hook-form";
+import { Controller, useFormContext, useWatch } from "react-hook-form";
 
 import Button from "@/components/ui/button";
 import { type ContactRequestFormData } from "@/schemas/contact-request.schema";
@@ -19,6 +19,13 @@ import Label from "../../shared/label";
 import TurnstileWidgetSection from "../../shared/sections/turnstile-widget-section";
 import { Select } from "../../shared/select";
 import SelectField from "../../shared/select-field";
+
+// Button-Beschriftung je Anfrage-Art
+const BUTTON_TEXT: Record<ContactRequestFormData["anfrageArt"], string> = {
+    beratung: "Beratung anfragen",
+    projekt: "Projekt anfragen",
+    workshop: "Schulung anfragen",
+};
 
 // Statische Optionen für "Wie sind Sie auf mich aufmerksam geworden?"
 const sourceOptions = [
@@ -69,10 +76,15 @@ export default function RequestSubmitSection({
         register,
     } = useFormContext<ContactRequestFormData>();
 
+    const anfrageArt = useWatch({
+        control,
+        name: "anfrageArt",
+    });
+
     return (
-        <section className="col-span-1 mt-2 rounded-lg border border-border bg-white px-10 py-7 shadow-sm md:col-span-2">
-            <div className="mb-4.5">
-                <Label className="text-muted">
+        <section className="border-t border-border pt-7">
+            <div className="mb-4.5 max-w-90">
+                <Label>
                     Wie sind Sie auf mich aufmerksam
                     geworden?{" "}
                     <span className="text-error-700">*</span>
@@ -143,15 +155,17 @@ export default function RequestSubmitSection({
                 turnstileRef={turnstileRef}
             />
 
-            <div className="mt-6 flex justify-center">
+            <div className="mt-6 flex flex-wrap items-center gap-4">
                 <Button
                     isSubmitting={isSubmitting}
-                    size="sm"
+                    size="lg"
                     type="submit"
                     variant="primary"
                 >
-                    Anfrage absenden
+                    {BUTTON_TEXT[anfrageArt] ?? "Anfrage absenden"}
                 </Button>
+
+                <span className="text-[13px] text-muted">Unverbindlich · Antwort per E-Mail</span>
             </div>
         </section>
     );

@@ -25,6 +25,7 @@ import CompanyDataSection from "./sections/company-data-section";
 import ContactDataSection from "./sections/contact-data-section";
 import RequestDescriptionSection from "./sections/request-description-section";
 import RequestSubmitSection from "./sections/request-submit-section";
+import RequestTypeSection from "./sections/request-type-section";
 
 /**
  * Allgemeines Kontaktformular auf der /anfrage-Seite (nicht workshop-gebunden):
@@ -123,13 +124,17 @@ export default function ContactRequestForm() {
             <FormProvider {...methods}>
                 <form onSubmit={handleSubmit(handleContactRequestSubmit)} noValidate>
 
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    {/* Reihenfolge: erst das Anliegen, dann Kontakt und Firmendaten — wer zuerst
+                        beschreibt, worum es geht, füllt den Rest eher aus */}
+                    <div className="flex flex-col gap-10">
 
-                        <CompanyDataSection />
+                        <RequestTypeSection />
+
+                        <RequestDescriptionSection />
 
                         <ContactDataSection />
 
-                        <RequestDescriptionSection />
+                        <CompanyDataSection />
 
                         <RequestSubmitSection
                             turnstileRef={turnstileRef}

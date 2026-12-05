@@ -13,8 +13,17 @@ import {
 
 import { type ContactRequestFormData } from "@/schemas/contact-request.schema";
 
+import SectionHeading from "../../shared/section-heading";
+
 // Muss mit MAX_MESSAGE_LENGTH aus contact-request.schema.ts übereinstimmen
 const MAX_MESSAGE_LENGTH = 4_000;
+
+// Beispieltext je Anfrage-Art, damit klar ist, welche Angaben hilfreich sind
+const PLATZHALTER: Record<ContactRequestFormData["anfrageArt"], string> = {
+    beratung: "z. B. Wir suchen Unterstützung beim Customizing von SAP Business One …",
+    projekt: "z. B. Wir möchten eine Excel-Lösung durch eine Webanwendung ablösen …",
+    workshop: "z. B. Vue.js-Schulung für 6 Entwickler mit JavaScript-Vorkenntnissen, gern im ersten Quartal …",
+};
 
 /**
  * Formular-Abschnitt des Kontaktformulars für die freie Nachricht, inklusive
@@ -37,18 +46,22 @@ export default function RequestDescriptionSection() {
             name: "nachricht",
         }) ?? "";
 
-    return (
-        <section className="col-span-1 mt-2 rounded-lg border border-border bg-white px-10 py-9 shadow-sm md:col-span-2">
-            <h2 className="mb-2 text-xl font-bold leading-[1.1] tracking-[-0.8px] text-foreground md:text-3xl">
-                Beschreibung
-            </h2>
+    const anfrageArt = useWatch({
+        control,
+        name: "anfrageArt",
+    });
 
-            <p className="mb-7 text-[13.5px] leading-[1.55] text-muted">
-                Beschreiben Sie den Grund Ihrer Anfrage im
-                Folgenden so präzise wie möglich.
+    return (
+        <section>
+            <SectionHeading num="02" title="Ihr Anliegen" />
+
+            <p className="-mt-2 mb-3.5 text-sm leading-[1.55] text-foreground">
+                Beschreiben Sie kurz Ausgangslage, Ziel und gewünschten Zeitrahmen.
             </p>
 
             <textarea
+                aria-label="Beschreibung Ihres Anliegens"
+                placeholder={PLATZHALTER[anfrageArt] ?? PLATZHALTER.projekt}
                 className="min-h-45 w-full resize-y rounded-md border border-border bg-white px-3 py-2.5 text-sm leading-[1.55] text-foreground outline-none transition focus:border-primary-700 focus:ring-2 focus:ring-primary-100"
                 maxLength={MAX_MESSAGE_LENGTH}
                 {...register("nachricht")}

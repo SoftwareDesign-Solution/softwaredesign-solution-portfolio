@@ -11,6 +11,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import { type ContactRequestFormData } from "@/schemas/contact-request.schema";
 
 import ErrorMessage from "../../shared/error-message";
+import SectionHeading from "../../shared/section-heading";
 import Label from "../../shared/label";
 import { Select } from "../../shared/select";
 import SelectField from "../../shared/select-field";
@@ -54,16 +55,15 @@ export default function ContactDataSection() {
     const contactErrors = errors.ansprechpartner;
 
     return (
-        <section className="rounded-lg border border-border bg-white px-10 py-9 shadow-sm">
-            <h2 className="mb-2 text-xl font-bold leading-[1.1] tracking-[-0.8px] text-foreground md:text-3xl">
-                Persönliche Daten
-            </h2>
+        <section>
+            <SectionHeading num="03" title="Ansprechpartner" />
 
-            <p className="mb-7 text-[13.5px] leading-[1.55] text-muted">
-                Die folgenden Daten werden benötigt, um Sie
-                bezüglich Ihrer Anfrage und einer möglichen
-                Terminvereinbarung zu kontaktieren.
+            <p className="-mt-2 mb-3.5 text-sm leading-[1.55] text-foreground">
+                Damit ich Sie für das Vorgespräch erreiche.
             </p>
+
+            {/* Anrede, Vor- und Nachname nebeneinander, E-Mail darunter */}
+            <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-3">
 
             <div className="mb-4">
                 <Label>Anrede</Label>
@@ -137,6 +137,11 @@ export default function ContactDataSection() {
                 )}
             </div>
 
+            </div>
+
+            {/* E-Mail und Telefon nebeneinander */}
+            <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+
             <div className="mb-4">
                 <Label>E-Mail</Label>
 
@@ -154,6 +159,19 @@ export default function ContactDataSection() {
                         }
                     />
                 )}
+            </div>
+
+            <div className="mb-4">
+                <Label>Telefon (optional)</Label>
+
+                <TextField
+                    type="tel"
+                    {...register(
+                        "ansprechpartner.telefon",
+                    )}
+                />
+            </div>
+
             </div>
         </section>
     );
