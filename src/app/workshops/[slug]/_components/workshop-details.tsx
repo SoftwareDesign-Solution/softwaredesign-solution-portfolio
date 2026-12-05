@@ -1,165 +1,214 @@
 /**
  * @file workshop-details.tsx
- * @description Hauptinhalt der Workshop-Detailseite: Beschreibung, Agenda,
- * Zielgruppe/Voraussetzungen, Lernziele und Trainer-Profil.
+ * @description Hauptinhalt der Workshop-Detailseite: Abschnitts-Navigation, Überblick mit
+ * Lernzielen, Agenda als Zeitstrahl, Zielgruppe/Voraussetzungen, Trainer-Profil und FAQ.
  * @module app/workshops/[slug]/_components/workshop-details
  * @author Manuel Kübler <mail@softwaredesign-solution.de>
  */
 
-import SectionHeader from "@/components/section-header";
+import Link from "next/link";
+
+import Abschnitt from "@/components/abschnitt";
+import FaqListe from "@/components/faq-liste";
+import { WORKSHOP_FAQ } from "@/data/workshop-faq";
 import { Workshop } from "@/types/workshop";
 
+import HakenIcon from "./haken-icon";
+
 /**
- * Hauptinhalt der Workshop-Detailseite: Beschreibung, Agenda, Zielgruppe/Voraussetzungen,
- * Lernziele und Trainer-Profil. Erwartet, dass Agenda/Zielgruppe/Voraussetzungen/Lernziele
- * bereits befüllt sind (non-null assertions), da diese Felder in der Praxis stets gesetzt werden.
+ * Formatiert eine laufende Nummer zweistellig ("01", "02", …).
+ *
+ * @param index - Nullbasierter Index
+ * @returns Die Nummer mit führender Null
+ */
+const nummer = (index: number) => String(index + 1).padStart(2, "0");
+
+/**
+ * Hauptinhalt der Workshop-Detailseite. Abschnitte ohne Daten (z.B. leere Agenda)
+ * entfallen samt Eintrag in der Abschnitts-Navigation.
  *
  * @param workshop - Der anzuzeigende Workshop
  * @returns Den Hauptinhalt der Detailseite
  */
 export default function WorkshopDetails(workshop: Workshop) {
-    return (
-        <section>
 
-            {/* Beschreibung */}
-            <section className="mb-20">
-                
-                <SectionHeader title="Beschreibung" size="sm">Über den Workshop</SectionHeader>
+    const agenda = workshop.agenda ?? [];
+    const lernziele = workshop.lernziele ?? [];
+    const zielgruppe = workshop.zielgruppe ?? [];
+    const voraussetzungen = workshop.voraussetzungen ?? [];
+
+    // Navigation nur zu Abschnitten, die auch gerendert werden
+    const navigation = [
+        { href: "#ueberblick", label: "Überblick", sichtbar: true },
+        { href: "#agenda", label: "Agenda", sichtbar: agenda.length > 0 },
+        { href: "#zielgruppe", label: "Zielgruppe", sichtbar: zielgruppe.length > 0 || voraussetzungen.length > 0 },
+        { href: "#trainer", label: "Trainer", sichtbar: Boolean(workshop.trainer) },
+        { href: "#faq", label: "FAQ", sichtbar: WORKSHOP_FAQ.length > 0 },
+    ].filter((eintrag) => eintrag.sichtbar);
+
+    // Initialen als Platzhalter, solange kein Trainer-Foto eingebunden ist
+    const initialen = (workshop.trainer?.name ?? "")
+        .split(" ")
+        .map((teil) => teil.charAt(0))
+        .join("")
+        .slice(0, 2);
+
+    return (
+        <div>
+
+            {/* Abschnitts-Navigation */}
+            <nav aria-label="Abschnitte" className="border-b border-border">
+                <ul className="m-0 flex list-none flex-wrap gap-x-8 p-0 text-sm font-medium">
+                    {navigation.map((eintrag) => (
+                        <li key={eintrag.href}>
+                            <a
+                                href={eintrag.href}
+                                className="-mb-px block border-b-2 border-transparent py-4 text-foreground transition-colors hover:border-primary-700 hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+                            >
+                                {eintrag.label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
+
+
+            {/* Überblick: Beschreibung + Lernziele */}
+            <Abschnitt id="ueberblick" kicker="Überblick" titel="Über den Workshop">
 
                 {/* HTML kommt aus einem redaktionell gepflegten Rich-Text-Feld der DB, nicht von Nutzereingaben */}
-                <div 
-                    id="description" 
-                    className="text-base max-w-3xl wrap-anywhere hyphens-auto text-foreground"
+                <div
+                    id="description"
+                    className="max-w-180 text-base leading-[1.65] text-foreground wrap-anywhere hyphens-auto"
                     dangerouslySetInnerHTML={{
                         __html: workshop.beschreibung ?? "",
                     }}
-                    >
-                </div>
+                />
 
-            </section>
-
-
-            {/* Agenda */}
-            <section className="mb-20">
-
-                <SectionHeader title="Agenda" size="sm">Tagesablauf</SectionHeader>
-
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-
-                    {workshop.agenda!.map((item, index) => (
-                        <div key={index} className="border border-solid border-border rounded-lg p-5 shadow-md">
-
-                            <div className="text-xs tracking-[1.5px] font-semibold uppercase text-muted mb-1.5">
-                                Tag {index + 1}
-                            </div>
-
-                            <h3 className="text-2xl font-bold mb-4.5 text-foreground">{item.titel}</h3>
-
-                            <ul className="m-0 p-0 list-none">
-
-                                {item.inhalte!.map((punkt: string, punktIndex: number) => (
-                                    <li key={punktIndex} className="flex gap-2 text-sm p-0 pt-2 pb-2 text-foreground">
-                                        <span className="text-xs mt-0.5 text-muted">{String(punktIndex + 1).padStart(2, "0")}</span>
-                                        {punkt}
-                                    </li>
-                                ))}
-                            </ul>
-
-                        </div>
-                    ))}
-
-                </div>
-            </section>
-
-
-            {/* Zielgruppe / Voraussetzungen */}
-            <section className="mb-20">
-
-                <SectionHeader title="Zielgruppe" size="sm">Für wen ist der Workshop geeignet?</SectionHeader>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-
-                    <div className="bg-surface rounded-lg p-5">
-                        <h3 className="text-lg font-bold mb-4 text-foreground">Zielgruppe</h3>
-                        <ul className="m-0 p-0 list-none">
-
-                            {workshop.zielgruppe!.map((ziel, index) => (
-                                <li key={index} className="flex gap-2 text-sm p-0 pt-2 pb-2 text-foreground">
-                                    <span className="text-sm font-bold text-success-600">✓</span>
+                {lernziele.length > 0 && (
+                    <div className="mt-8 rounded-xl border border-border bg-white p-6 shadow-sm">
+                        <h3 className="mb-4 text-lg font-bold tracking-[-0.45px] text-foreground">Was Sie mitnehmen</h3>
+                        <ul className="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-3.5 p-0 md:grid-cols-2">
+                            {lernziele.map((ziel) => (
+                                <li key={ziel} className="flex gap-2.5 text-[14.5px] leading-normal text-foreground">
+                                    <HakenIcon />
                                     {ziel}
                                 </li>
                             ))}
-
                         </ul>
                     </div>
+                )}
 
-                    <div className="bg-surface rounded-lg p-5">
-                        <h3 className="text-lg font-bold mb-4 text-foreground">Voraussetzungen</h3>
-                        <ul className="m-0 p-0 list-none">
-                            
-                            {workshop.voraussetzungen!.map((voraussetzung, index) => (
-                                <li key={index} className="flex gap-2 text-sm p-0 pt-2 pb-2 text-foreground">
-                                    <span className="text-sm font-bold text-success-600">✓</span>
-                                    {voraussetzung}
+            </Abschnitt>
+
+
+            {/* Agenda als Zeitstrahl */}
+            {agenda.length > 0 && (
+                <Abschnitt id="agenda" kicker="Agenda" titel="Tagesablauf">
+                    <ol className="m-0 list-none border-l-2 border-primary-100 p-0">
+                        {agenda.map((tag, index) => {
+                            const inhalte = tag.inhalte ?? [];
+                            return (
+                                <li key={tag.titel} className="relative pb-9 pl-8 last:pb-0">
+
+                                    {/* Punkt auf der Linie: -left-[7px] zentriert 12px-Kreis auf 2px-Linie */}
+                                    <span aria-hidden="true" className="absolute -left-[7px] top-1 size-3 rounded-full border-2 border-primary-700 bg-white" />
+
+                                    <div className="font-mono text-xs text-primary-700">
+                                        Tag {index + 1} · {inhalte.length} {inhalte.length === 1 ? "Thema" : "Themen"}
+                                    </div>
+
+                                    <h3 className="mb-3.5 mt-1 text-xl font-bold tracking-[-0.45px] text-foreground">{tag.titel}</h3>
+
+                                    <ul className="m-0 grid list-none grid-cols-1 gap-x-6 p-0 sm:grid-cols-2">
+                                        {inhalte.map((punkt, punktIndex) => (
+                                            <li key={punkt} className="flex gap-2.5 border-b border-border py-2 text-[14.5px] leading-[1.45] text-foreground">
+                                                <span className="pt-0.5 font-mono text-[11px] text-muted">{nummer(punktIndex)}</span>
+                                                {punkt}
+                                            </li>
+                                        ))}
+                                    </ul>
+
                                 </li>
+                            );
+                        })}
+                    </ol>
+                </Abschnitt>
+            )}
+
+
+            {/* Zielgruppe / Voraussetzungen */}
+            {(zielgruppe.length > 0 || voraussetzungen.length > 0) && (
+                <Abschnitt id="zielgruppe" kicker="Zielgruppe" titel="Für wen ist der Workshop geeignet?">
+                    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                        {[
+                            { titel: "Zielgruppe", punkte: zielgruppe },
+                            { titel: "Voraussetzungen", punkte: voraussetzungen },
+                        ]
+                            .filter((block) => block.punkte.length > 0)
+                            .map((block) => (
+                                <div key={block.titel} className="rounded-xl border border-border bg-white p-6">
+                                    <h3 className="mb-3.5 text-lg font-bold text-foreground">{block.titel}</h3>
+                                    <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+                                        {block.punkte.map((punkt) => (
+                                            <li key={punkt} className="flex gap-2.5 text-[14.5px] leading-normal text-foreground">
+                                                <HakenIcon className="size-4.5 text-success-600" />
+                                                {punkt}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
                             ))}
-                            
-                        </ul>
                     </div>
-                </div>
+                </Abschnitt>
+            )}
 
-            </section>
 
+            {/* Trainer */}
+            {workshop.trainer && (
+                <Abschnitt id="trainer" kicker="Referent" titel="Über den Trainer">
+                    <div className="flex flex-wrap items-start gap-7 rounded-xl border border-border bg-white p-7">
 
-            {/* Lernziele */}
-            <section className="mb-20">
-                
-                <SectionHeader title="Lernziele" size="sm">Was Sie mitnehmen</SectionHeader>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 grid-flow-row">
-
-                    {workshop.lernziele!.map((ziel, index) => (
-                        <div key={index} className="flex gap-4 py-5 px-6 items-start border border-solid border-border rounded-lg shadow-md">
-                            <div className="text-xs tracking-[0.5px] mt-0.5 text-muted">{String(index + 1).padStart(2, "0")}</div>
-                            <div className="text-sm font-medium text-foreground">{ziel}</div>
+                        <div aria-hidden="true" className="flex size-24 shrink-0 items-center justify-center rounded-full bg-primary-100 text-2xl font-bold text-primary-900">
+                            {initialen}
                         </div>
-                    ))}
-                    
-                </div>
 
-            </section>
-
-
-            {/* Referent */}
-            <section className="mb-20">
-                
-                <SectionHeader title="Referent" size="sm">Über den Trainer</SectionHeader>
-                
-                <div className="border border-solid border-border rounded-lg py-8 px-9">
-
-                    <div className="flex gap-7 items-center mb-6">
-
-                        {/* Image */}
-
-                        <div className="min-w-0">
-                            <h3 className="text-2xl font-bold mb-1.5 wrap-anywhere text-foreground">
-                                {workshop.trainer?.name}
+                        <div className="min-w-0 flex-[1_1_320px]">
+                            <h3 className="text-[22px] font-bold tracking-[-0.5px] text-foreground wrap-anywhere">
+                                {workshop.trainer.name}
                             </h3>
-                            <div className="text-sm text-muted uppercase tracking-[1.2px] font-semibold wrap-anywhere">
-                                {workshop.trainer?.titel}
+                            <div className="mt-1 text-[13px] text-muted wrap-anywhere">
+                                {workshop.trainer.titel}
                             </div>
+                            <p className="mt-3.5 max-w-180 whitespace-pre-line text-[15px] leading-[1.65] text-foreground wrap-anywhere hyphens-auto">
+                                {workshop.trainer.bio}
+                            </p>
                         </div>
 
                     </div>
+                </Abschnitt>
+            )}
 
-                    <p className="text-sm leading-[1.65] max-w-180 whitespace-pre-line wrap-anywhere hyphens-auto text-foreground">
-                        {workshop.trainer?.bio}
-                    </p>
-                    
-                </div>
-                
-            </section>
 
-        </section>
+            {/* FAQ – vorerst nur allgemeine Fragen aus data/workshop-faq.ts */}
+            {WORKSHOP_FAQ.length > 0 && (
+                <Abschnitt
+                    id="faq"
+                    kicker="FAQ"
+                    titel="Häufige Fragen."
+                    beschreibung={
+                        <>
+                            Ihre Frage ist nicht dabei?{" "}
+                            <Link href="/anfrage" className="font-medium text-primary-700 underline underline-offset-2 hover:text-primary-800">
+                                Schreiben Sie mir.
+                            </Link>
+                        </>
+                    }
+                >
+                    <FaqListe fragen={WORKSHOP_FAQ} />
+                </Abschnitt>
+            )}
+
+        </div>
     );
 };

@@ -1,7 +1,7 @@
 /**
  * @file page.tsx
  * @description Workshop-Detailseite (/workshops/[slug]): lädt den Workshop
- * serverseitig und rendert Header, Detailinhalte und die Buchungs-Sidebar.
+ * serverseitig und rendert Header, Detailinhalte, die Buchungs-Sidebar und das Inhouse-Band.
  * @module app/workshops/[slug]/page
  * @author Manuel Kübler <mail@softwaredesign-solution.de>
  */
@@ -12,6 +12,7 @@ import { notFound } from "next/navigation";
 
 import { getWorkshop } from "@/app/actions/get-workshop";
 import JsonLd from "@/components/json-ld";
+import KontaktBand from "@/components/kontakt-band";
 import { baseOpenGraph, SITE_NAME } from "@/lib/site";
 import { buildWorkshopGraph } from "@/lib/structured-data";
 
@@ -67,6 +68,10 @@ export async function generateMetadata({ params }: WorkshopDetailsPageProps): Pr
  * rendert Header, Detailinhalte und die Buchungs-Sidebar. Löst `notFound()` aus,
  * wenn kein aktiver Workshop mit diesem Slug existiert.
  *
+ * Layout: Header und Inhalte teilen sich die linke Spalte, die Sidebar steht rechts
+ * daneben und läuft über die volle Höhe mit — dadurch beginnt die Buchungskarte
+ * neben dem Titel und bleibt beim Scrollen bis zum FAQ sichtbar.
+ *
  * @param props - Siehe {@link WorkshopDetailsPageProps}
  * @returns Die Workshop-Detailseite
  */
@@ -80,28 +85,39 @@ export default async function WorkshopDetailsPage({ params }: WorkshopDetailsPag
        notFound();
     }
 
-    else
-    {
-        return (
-            <article>
+    return (
+        <article>
 
-                {/* Strukturierte Daten: Breadcrumb, Kurs und Online-Termine als Events */}
-                <JsonLd data={buildWorkshopGraph(workshop)} />
+            {/* Strukturierte Daten: Breadcrumb, Kurs und Online-Termine als Events */}
+            <JsonLd data={buildWorkshopGraph(workshop)} />
 
-                {/* Workshop Header */}
-                <WorkshopHeader {...workshop} />
+            <div>
+                <div className="mx-auto grid max-w-page grid-cols-1 gap-x-14 px-6 lg:grid-cols-[minmax(0,1fr)_360px]">
 
-                <div className="grid grid-cols-1 md:grid-cols-[1fr_360px] gap-14 py-4.5 px-6 md:pt-6 md:px-12 md:pb-24">
+                    <div className="min-w-0 pb-18">
 
-                    {/* Workshop Details */}
-                    <WorkshopDetails {...workshop} />
+                        {/* Workshop Header */}
+                        <WorkshopHeader {...workshop} />
+
+                        {/* Workshop Details */}
+                        <WorkshopDetails {...workshop} />
+
+                    </div>
 
                     {/* Workshop Sidebar */}
                     <WorkshopSidebar {...workshop} />
 
                 </div>
-                
-            </article>
-        );
-    }
+            </div>
+
+            {/* Inhouse-Band */}
+            <KontaktBand
+                kicker="Inhouse"
+                titel="Den Workshop für Ihr Team."
+                text="Remote oder bei Ihnen vor Ort, mit Ihrem Termin und den Themen, die Ihr Team braucht."
+                ctaText="Inhouse-Angebot anfordern"
+            />
+
+        </article>
+    );
 }
