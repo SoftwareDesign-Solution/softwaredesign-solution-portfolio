@@ -9,9 +9,8 @@ import Link from "next/link";
 
 import type { LeistungSlug } from "@/types/leistung";
 
+import PfeilIcon from "@/components/pfeil-icon";
 import { findReferenzenFuerLeistung, hatDetailseite } from "@/data/referenzen";
-
-import PfeilIcon from "./pfeil-icon";
 
 /** Props für {@link ProjektListe}. */
 interface ProjektListeProps {

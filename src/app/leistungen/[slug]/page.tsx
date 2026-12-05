@@ -12,17 +12,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { getWorkshops } from "@/app/actions/get-workshops";
+import Abschnitt from "@/components/abschnitt";
+import FaqListe from "@/components/faq-liste";
 import JsonLd from "@/components/json-ld";
+import KontaktBand from "@/components/kontakt-band";
+import PfeilIcon from "@/components/pfeil-icon";
 import { findLeistung, LEISTUNGEN, STANDARD_VORGEHEN } from "@/data/leistungen";
 import { baseOpenGraph } from "@/lib/site";
 import { buildLeistungGraph } from "@/lib/structured-data";
 import { formatDay } from "@/utils/format-day";
 
-import Abschnitt from "./_components/abschnitt";
-import FaqListe from "./_components/faq-liste";
-import KontaktBand from "./_components/kontakt-band";
 import LeistungHero from "./_components/leistung-hero";
-import PfeilIcon from "./_components/pfeil-icon";
 import ProjektListe from "./_components/projekt-liste";
 
 // Nur die in data/leistungen.ts gepflegten Slugs, alles andere ist 404
@@ -123,7 +123,7 @@ export default async function LeistungPage({ params }: LeistungPageProps) {
       {/* Strukturierte Daten: Breadcrumb und Service */}
       <JsonLd data={buildLeistungGraph(leistung)} />
 
-      <div className="mx-auto max-w-5xl px-6 pb-18 pt-10">
+      <div className="mx-auto max-w-page px-6 pb-18 pt-10 md:px-12">
 
         <LeistungHero leistung={leistung} />
 

@@ -10,8 +10,8 @@ import Link from "next/link";
 
 import type { Leistung } from "@/types/leistung";
 
-import Kicker from "./kicker";
-import PfeilIcon from "./pfeil-icon";
+import Kicker from "@/components/kicker";
+import PfeilIcon from "@/components/pfeil-icon";
 
 /** Props für {@link LeistungHero}. */
 interface LeistungHeroProps {
