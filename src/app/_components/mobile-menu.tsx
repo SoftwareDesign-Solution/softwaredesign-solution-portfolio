@@ -83,9 +83,18 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                             Kontakt
                         </Link>
 
+                        {/* Anfragen: als Button abgesetzt am Ende des Panels */}
+                        <Link
+                            href="/anfrage"
+                            className="mt-auto flex min-h-12 items-center justify-center rounded-md bg-primary-700 px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-800"
+                            onClick={onClose}
+                        >
+                            Anfragen
+                        </Link>
+
                     </div>
                 </div>
             )}
         </>
     );
-};
+};

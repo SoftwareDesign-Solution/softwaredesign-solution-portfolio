@@ -15,6 +15,8 @@
 }
 
 @theme {
+  --container-page: 1440px;
+  
   /* Primary — Buttons, Links, Fokus-Ringe, aktive Zustände (Termin-Auswahl-Radio), Preis-Summary-Kicker */
   --color-primary-50:  #eff4f9;  /* helle Flächen-Hintergründe, z.B. ausgewählte Termin-Karte */
   --color-primary-100: #dce8f2;  /* Badges/Chips auf hellem Grund */

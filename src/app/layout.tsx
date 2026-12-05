@@ -51,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="de"
       className="h-full"
     >
-      <body className="min-h-full">
+      <body className="min-h-full bg-white">
         
         <Header />
 
