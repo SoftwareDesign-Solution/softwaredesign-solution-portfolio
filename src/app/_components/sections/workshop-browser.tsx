@@ -1,6 +1,6 @@
 /**
  * @file workshop-browser.tsx
- * @description Client-Komponente, die den Tag-Filter und das Workshop-Grid verbindet.
+ * @description Client-Komponente, die den Tag-Filter und die Workshop-Liste verbindet.
  * @module app/_components/sections/workshop-browser
  * @author Manuel Kübler <mail@softwaredesign-solution.de>
  */
@@ -9,22 +9,21 @@
 
 import { useState } from "react";
 
-import type { getWorkshops } from "@/app/actions/get-workshops";
+import type { Workshop } from "@/types/workshop";
 
-import WorkshopCard from "./workshop-card/workshop-card";
 import WorkshopTagFilter from "./workshop-tag-filter";
+import WorkshopZeile from "./workshop-zeile";
 
-type Workshop = Awaited<ReturnType<typeof getWorkshops>>[number];
-
+/** Props für {@link WorkshopBrowser}. */
 interface WorkshopBrowserProps {
     workshops: Workshop[];
 }
 
 /**
- * Hält den aktiven Tag und rendert die passenden Workshops.
+ * Hält den aktiven Tag und rendert die passenden Workshops als kompakte Liste.
  *
  * @param props.workshops - Alle aktiven Workshops
- * @returns Tag-Filter und Workshop-Grid
+ * @returns Tag-Filter und Workshop-Liste
  */
 export default function WorkshopBrowser({ workshops }: WorkshopBrowserProps) {
 
@@ -50,13 +49,11 @@ export default function WorkshopBrowser({ workshops }: WorkshopBrowserProps) {
                 onFilterChange={setActiveTag}
             />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-
-                {visibleWorkshops.map((workshop, index, array) => (
-                    <WorkshopCard key={workshop.id} workshop={workshop} position={index + 1} total={array.length} />
+            <ul className="m-0 list-none overflow-hidden rounded-xl border border-border p-0">
+                {visibleWorkshops.map((workshop) => (
+                    <WorkshopZeile key={workshop.id} workshop={workshop} />
                 ))}
-
-            </div>
+            </ul>
         </>
     );
 }

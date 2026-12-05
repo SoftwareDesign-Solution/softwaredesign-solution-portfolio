@@ -1,38 +1,50 @@
 /**
  * @file workshops-section.tsx
- * @description "Workshops"-Sektion der Startseite: Überschrift, Inhouse-CTA und die Workshop-Liste.
+ * @description "Workshops"-Sektion der Startseite: Überschrift, Inhouse-CTA und die filterbare Workshop-Liste.
  * @module app/_components/sections/workshops-section
  * @author Manuel Kübler <mail@softwaredesign-solution.de>
  */
 
 import Link from "next/link";
 
-import SectionHeader from "../section-header";
-import WorkshopList from "./workshop-list";
+import { Workshop } from "@/types/workshop";
 
+import SectionHeader from "../section-header";
+import WorkshopBrowser from "./workshop-browser";
+
+/** Props für {@link WorkshopsSection}. */
+interface WorkshopsSectionProps {
+    /** Alle aktiven Workshops, von der Startseite einmal geladen. */
+    workshops: Workshop[];
+}
 
 /**
- * "Workshops"-Sektion der Startseite: Überschrift, Inhouse-CTA-Link und die {@link WorkshopList}.
+ * "Workshops"-Sektion der Startseite: Überschrift, Inhouse-Link und der {@link WorkshopBrowser}.
  *
+ * @param props - Siehe {@link WorkshopsSectionProps}
  * @returns Die Workshops-Sektion
  */
-export default function WorkshopsSection() {
+export default function WorkshopsSection({ workshops }: WorkshopsSectionProps) {
     return (
-        <section id="workshops" className="py-16 px-6 md:py-28 md:px-12 scroll-mt-18">
+        <section id="workshops" className="mx-auto max-w-page scroll-mt-18 px-6 pt-28">
 
-            <SectionHeader 
+            <SectionHeader
                 title="Workshops"
                 action={
-                    <Link href="/anfrage" className="py-2 px-3.5 border border-solid border-gray-200 rounded-sm text-sm bg-gray-100">
-                        Inhouse anfragen
+                    <Link href="/anfrage" className="text-sm font-semibold text-primary-700 hover:text-primary-600">
+                        Inhouse-Angebot anfordern <span aria-hidden="true">→</span>
                     </Link>
                 }
             >
-                Wissen, Praxisbezug, Remote
+                Wissen mit Praxisbezug.
             </SectionHeader>
 
-            <WorkshopList />
-            
+            <WorkshopBrowser workshops={workshops} />
+
+            <p className="mt-3.5 text-[13px] text-muted">
+                Kein passender Termin? Auf jeder Workshop-Seite können Sie sich für neue Termine vormerken lassen.
+            </p>
+
         </section>
-    )
+    );
 };
