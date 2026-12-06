@@ -22,7 +22,7 @@ interface KickerProps {
  */
 export default function Kicker({ children, hell = false }: KickerProps) {
   const farbe = hell ? "text-on-primary-muted" : "text-accent";
-  const punkt = hell ? "bg-primary-100" : "bg-primary-700";
+  const punkt = hell ? "bg-on-primary-muted" : "bg-primary-700";
 
   return (
     <div className={`mb-3 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[1.5px] ${farbe}`}>

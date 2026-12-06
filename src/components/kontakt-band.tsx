@@ -42,7 +42,7 @@ export default function KontaktBand({
   id,
 }: KontaktBandProps) {
   return (
-    <section id={id} aria-labelledby="kontakt-band-titel" className="scroll-mt-18 bg-primary-950 py-16 text-white dark:border-y dark:border-primary-200">
+    <section id={id} aria-labelledby="kontakt-band-titel" className="scroll-mt-18 bg-primary-950 py-16 text-white dark:mx-4 dark:rounded-2xl dark:border dark:mb-16 dark:border-primary-100 md:dark:mx-8">
       <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-6 px-6 md:px-12">
         <div className="max-w-150">
           <Kicker hell>{kicker}</Kicker>
