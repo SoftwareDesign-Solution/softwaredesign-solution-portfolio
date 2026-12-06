@@ -63,7 +63,7 @@ export default function WorkshopDetails(workshop: Workshop) {
                         <li key={eintrag.href}>
                             <a
                                 href={eintrag.href}
-                                className="-mb-px block border-b-2 border-transparent py-4 text-foreground transition-colors hover:border-primary-700 hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+                                className="-mb-px block border-b-2 border-transparent py-4 text-foreground transition-colors hover:border-primary-700 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
                             >
                                 {eintrag.label}
                             </a>
@@ -86,7 +86,7 @@ export default function WorkshopDetails(workshop: Workshop) {
                 />
 
                 {lernziele.length > 0 && (
-                    <div className="mt-8 rounded-xl border border-border bg-white p-6 shadow-sm">
+                    <div className="mt-8 rounded-xl border border-border bg-card p-6 shadow-sm">
                         <h3 className="mb-4 text-lg font-bold tracking-[-0.45px] text-foreground">Was Sie mitnehmen</h3>
                         <ul className="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-3.5 p-0 md:grid-cols-2">
                             {lernziele.map((ziel) => (
@@ -112,9 +112,9 @@ export default function WorkshopDetails(workshop: Workshop) {
                                 <li key={tag.titel} className="relative pb-9 pl-8 last:pb-0">
 
                                     {/* Punkt auf der Linie: -left-[7px] zentriert 12px-Kreis auf 2px-Linie */}
-                                    <span aria-hidden="true" className="absolute -left-[7px] top-1 size-3 rounded-full border-2 border-primary-700 bg-white" />
+                                    <span aria-hidden="true" className="absolute -left-[7px] top-1 size-3 rounded-full border-2 border-primary-700 bg-card" />
 
-                                    <div className="font-mono text-xs text-primary-700">
+                                    <div className="font-mono text-xs text-accent">
                                         Tag {index + 1} · {inhalte.length} {inhalte.length === 1 ? "Thema" : "Themen"}
                                     </div>
 
@@ -147,7 +147,7 @@ export default function WorkshopDetails(workshop: Workshop) {
                         ]
                             .filter((block) => block.punkte.length > 0)
                             .map((block) => (
-                                <div key={block.titel} className="rounded-xl border border-border bg-white p-6">
+                                <div key={block.titel} className="rounded-xl border border-border bg-card p-6">
                                     <h3 className="mb-3.5 text-lg font-bold text-foreground">{block.titel}</h3>
                                     <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
                                         {block.punkte.map((punkt) => (
@@ -167,7 +167,7 @@ export default function WorkshopDetails(workshop: Workshop) {
             {/* Trainer */}
             {workshop.trainer && (
                 <Abschnitt id="trainer" kicker="Referent" titel="Über den Trainer">
-                    <div className="flex flex-wrap items-start gap-7 rounded-xl border border-border bg-white p-7">
+                    <div className="flex flex-wrap items-start gap-7 rounded-xl border border-border bg-card p-7">
 
                         <div aria-hidden="true" className="flex size-24 shrink-0 items-center justify-center rounded-full bg-primary-100 text-2xl font-bold text-primary-900">
                             {initialen}
@@ -199,7 +199,7 @@ export default function WorkshopDetails(workshop: Workshop) {
                     beschreibung={
                         <>
                             Ihre Frage ist nicht dabei?{" "}
-                            <Link href="/anfrage" className="font-medium text-primary-700 underline underline-offset-2 hover:text-primary-800">
+                            <Link href="/anfrage" className="font-medium text-accent underline underline-offset-2 hover:text-accent-hover">
                                 Schreiben Sie mir.
                             </Link>
                         </>

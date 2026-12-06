@@ -37,7 +37,7 @@ export default function Error({ error, reset }: ErrorPageProps) {
   return (
     <div className="px-12 pt-30 pb-35 text-center">
       <div className="mx-auto max-w-180">
-        <div className="mb-6 font-mono text-xs uppercase tracking-[1.5px] text-primary-700">
+        <div className="mb-6 font-mono text-xs uppercase tracking-[1.5px] text-accent">
           {"//"} Error 500
         </div>
 
@@ -46,7 +46,7 @@ export default function Error({ error, reset }: ErrorPageProps) {
         </div>
 
         <h1 className="mt-6 mb-4 text-[40px] font-bold leading-[1.1] tracking-[-1.2px] text-foreground">
-          Da ist etwas schiefgelaufen<span className="text-primary-700">.</span>
+          Da ist etwas schiefgelaufen<span className="text-accent">.</span>
         </h1>
 
         <p className="mx-auto mb-9 max-w-120 text-[17px] leading-[1.55] text-muted">
@@ -76,7 +76,7 @@ export default function Error({ error, reset }: ErrorPageProps) {
           </div>
           <p className="text-[14px] leading-[1.6] text-foreground">
             Tritt der Fehler wiederholt auf, melden Sie sich gerne über die{" "}
-            <Link href="/anfrage" className="text-primary-700 no-underline border-b border-primary-700">
+            <Link href="/anfrage" className="text-accent no-underline border-b border-primary-700">
               Anfrage-Seite
             </Link>
             {error.digest && (

@@ -32,7 +32,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
         return (
           <span key={index}>
             {item.href && !isLast ? (
-              <Link href={item.href} className="text-muted transition hover:text-primary-700">
+              <Link href={item.href} className="text-muted transition hover:text-accent">
                 {item.label}
               </Link>
             ) : (

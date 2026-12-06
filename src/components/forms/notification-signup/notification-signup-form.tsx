@@ -133,7 +133,7 @@ export default function NotificationSignupForm({
 
                 <div className="pt-7 px-7 pb-7">
 
-                    <p className="mb-5.5 text-[14px] leading-[1.55] text-neutral-500">
+                    <p className="mb-5.5 text-[14px] leading-[1.55] text-muted">
                         Trag dich kurz ein und wir informieren dich per E-Mail, sobald ein neuer Termin zum Workshop &quot;{workshop.titel}&quot; verfügbar ist.
                     </p>
 

@@ -26,7 +26,7 @@ interface ProjectHeroProps {
 export default function ProjectHero({ kunde, titel, beschreibung, ctaText = "Ähnliches Projekt anfragen" }: ProjectHeroProps) {
   return (
     <header className="mb-8">
-      <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[1.5px] text-primary-700">
+      <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[1.5px] text-accent">
         <span className="h-2 w-2 rounded-full bg-primary-700" />
         {kunde}
       </div>

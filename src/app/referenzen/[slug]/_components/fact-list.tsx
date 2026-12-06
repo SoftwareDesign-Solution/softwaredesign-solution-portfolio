@@ -28,7 +28,7 @@ export default function FactList({ fakten }: FactListProps) {
   return (
     <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:auto-cols-fr sm:grid-flow-col">
       {fakten.map(({ label, value }) => (
-        <div key={label} className="bg-white px-5 py-4">
+        <div key={label} className="bg-card px-5 py-4">
           <dt className="text-[11px] font-semibold uppercase tracking-[1.5px] text-muted">{label}</dt>
           <dd className="mt-1 text-[15px] font-semibold leading-normal text-foreground">{value}</dd>
         </div>

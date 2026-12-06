@@ -18,6 +18,7 @@ import ModalProvider from "@/providers/modal-provider";
 import { BackToTopButton } from "./_components/back-to-top-button";
 import Footer from "./_components/footer";
 import Header from "./_components/header";
+import ThemeScript from "./_components/theme-script";
 
 // Standard-Meta-Tags für alle Seiten, sofern nicht auf Seitenebene überschrieben.
 // Kein `alternates.canonical` und keine `openGraph.url` hier: beides würde an alle Unterseiten
@@ -47,11 +48,16 @@ export const metadata: Metadata = {
  */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // suppressHydrationWarning: ThemeScript setzt Klasse "dark" und colorScheme auf <html>, bevor React hydriert
     <html
       lang="de"
       className="h-full"
+      suppressHydrationWarning
     >
-      <body className="min-h-full bg-white">
+      <head>
+        <ThemeScript />
+      </head>
+      <body className="min-h-full bg-background text-foreground">
         
         <Header />
 

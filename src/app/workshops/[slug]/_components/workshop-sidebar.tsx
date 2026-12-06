@@ -46,10 +46,10 @@ export default function WorkshopSidebar(workshop: Workshop) {
 
           <div className="sticky top-24">
 
-            <div className="rounded-xl border border-border bg-white p-6 shadow-lg">
+            <div className="rounded-xl border border-border bg-card p-6 shadow-lg">
 
               {/* Jetzt buchen */}
-              <div className="text-[11px] font-semibold uppercase tracking-[1.5px] text-primary-700">
+              <div className="text-[11px] font-semibold uppercase tracking-[1.5px] text-accent">
                 Jetzt buchen
               </div>
 
@@ -130,7 +130,7 @@ export default function WorkshopSidebar(workshop: Workshop) {
               >
                 <svg
                   aria-hidden="true"
-                  className="size-5 shrink-0 text-primary-700"
+                  className="size-5 shrink-0 text-accent"
                   fill="none"
                   stroke="currentColor"
                   strokeLinecap="round"

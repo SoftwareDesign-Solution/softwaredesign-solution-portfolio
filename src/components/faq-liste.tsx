@@ -29,7 +29,7 @@ export default function FaqListe({ fragen }: FaqListeProps) {
     <div className="border-b border-border">
       {fragen.map(({ frage, antwort }, index) => (
         <details key={frage} open={index === 0} className="group border-t border-border py-4.5">
-          <summary className="cursor-pointer text-base font-semibold text-foreground marker:text-primary-700">
+          <summary className="cursor-pointer text-base font-semibold text-foreground marker:text-accent">
             {frage}
           </summary>
           <p className="mt-2.5 max-w-180 text-[15px] leading-[1.6] text-foreground">{antwort}</p>

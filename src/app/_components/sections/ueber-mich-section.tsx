@@ -45,21 +45,21 @@ export default function UeberMichSection() {
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center gap-6">
-                    <Link href="/referenzen" className="text-sm font-semibold text-primary-700 hover:text-primary-600">
+                    <Link href="/referenzen" className="text-sm font-semibold text-accent hover:text-primary-600">
                         Referenzen ansehen <span aria-hidden="true">→</span>
                     </Link>
                     <a
                         href="https://github.com/SoftwareDesign-Solution"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono text-[12.5px] text-primary-700 hover:text-primary-600"
+                        className="font-mono text-[12.5px] text-accent hover:text-primary-600"
                     >
                         github.com/SoftwareDesign-Solution ↗
                     </a>
                 </div>
             </div>
 
-            <dl className="m-0 overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+            <dl className="m-0 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
                 {ECKDATEN.map(({ label, value }) => (
                     <div key={label} className="border-b border-border px-6 py-4.5 last:border-b-0">
                         <dt className="text-[11px] font-semibold uppercase tracking-[1.5px] text-muted">{label}</dt>

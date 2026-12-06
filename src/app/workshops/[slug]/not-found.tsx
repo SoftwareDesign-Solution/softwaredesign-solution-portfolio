@@ -16,12 +16,12 @@ export default function WorkshopNotFound() {
   return (
     <div className="px-12 pt-25 pb-30 text-center">
       <div className="mx-auto max-w-180">
-        <div className="mb-6 font-mono text-xs uppercase tracking-[1.5px] text-primary-700">
+        <div className="mb-6 font-mono text-xs uppercase tracking-[1.5px] text-accent">
           {"//"} Thema im Workshop-Angebot nicht gefunden
         </div>
 
         <h1 className="mb-4 text-[40px] font-bold leading-[1.1] tracking-[-1.2px] text-foreground">
-          Diesen Workshop gibt es (noch) nicht<span className="text-primary-700">.</span>
+          Diesen Workshop gibt es (noch) nicht<span className="text-accent">.</span>
         </h1>
 
         <p className="mx-auto mb-9 max-w-120 text-[17px] leading-[1.55] text-muted">

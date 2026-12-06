@@ -64,14 +64,14 @@ export default function ImpressumPage() {
           </h3>
           <div className="bg-surface py-5 px-6 rounded-lg mt-1 mb-3.5 text-sm leading-[1.7] text-justify hyphens-auto text-foreground">
             Telefon:{" "}
-            <Link href="tel:+4917632125780" className="text-primary-700 underline hover:text-primary-800">
+            <Link href="tel:+4917632125780" className="text-accent underline hover:text-accent-hover">
               +49 176 32125780
             </Link>
             <br />
             E-Mail:{" "}
             <Link
               href="mailto:mail@softwaredesign-solution.de"
-              className="text-primary-700 underline hover:text-primary-800"
+              className="text-accent underline hover:text-accent-hover"
             >
               mail@softwaredesign-solution.de
             </Link>
@@ -105,7 +105,7 @@ export default function ImpressumPage() {
             <Link
               href="https://ec.europa.eu/consumers/odr"
               target="_blank"
-              className="text-primary-700 underline hover:text-primary-800"
+              className="text-accent underline hover:text-accent-hover"
             >
               https://ec.europa.eu/consumers/odr
             </Link>
@@ -177,7 +177,7 @@ export default function ImpressumPage() {
           </h2>
           <p className="text-base leading-[1.7] mb-3.5 text-justify hyphens-auto text-foreground">
             Hinweise zum Umgang mit personenbezogenen Daten finden Sie in der separaten{" "}
-            <Link href="/datenschutz" className="text-primary-700 underline hover:text-primary-800">
+            <Link href="/datenschutz" className="text-accent underline hover:text-accent-hover">
               Datenschutzerklärung
             </Link>
             .

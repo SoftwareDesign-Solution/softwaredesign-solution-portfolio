@@ -69,13 +69,13 @@ export default function LeistungenSection() {
                     <Link
                         key={service.title}
                         href={service.href}
-                        className="group row-span-5 mb-6 grid grid-rows-subgrid rounded-xl border border-border bg-white p-6 text-foreground shadow-sm transition-colors hover:border-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+                        className="group row-span-5 mb-6 grid grid-rows-subgrid rounded-xl border border-border bg-card p-6 text-foreground shadow-sm transition-colors hover:border-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
                     >
                         <span className="font-mono text-xs text-muted">{String(index + 1).padStart(2, "0")}</span>
                         <span className="mt-5 text-[19px] font-bold tracking-[-0.45px]">{service.title}</span>
                         <span className="mt-2 text-[14.5px] leading-[1.55] text-muted">{service.description}</span>
-                        <span className="mt-4 font-mono text-[11.5px] leading-[1.6] text-primary-700">{service.tech.join(" · ")}</span>
-                        <span className="mt-4.5 border-t border-border pt-3.5 text-[13px] font-semibold text-primary-700 group-hover:text-primary-600">
+                        <span className="mt-4 font-mono text-[11.5px] leading-[1.6] text-accent">{service.tech.join(" · ")}</span>
+                        <span className="mt-4.5 border-t border-border pt-3.5 text-[13px] font-semibold text-accent group-hover:text-primary-600">
                             Mehr erfahren <span aria-hidden="true">→</span>
                         </span>
                     </Link>

@@ -123,7 +123,7 @@ export default function Modal({
     const hasMobileTitle = fullscreenBelowMd && Boolean(mobileTitle);
 
     // Nur unterhalb von md: Vollbild, kein Rand/Overlay/Radius, 100dvh statt 100vh
-    const overlayMobileClass = fullscreenBelowMd ? "max-md:items-stretch max-md:overflow-hidden max-md:bg-white max-md:p-0 max-md:backdrop-blur-none" : "";
+    const overlayMobileClass = fullscreenBelowMd ? "max-md:items-stretch max-md:overflow-hidden max-md:bg-card max-md:p-0 max-md:backdrop-blur-none" : "";
     const dialogMobileClass = fullscreenBelowMd ? "max-md:h-dvh max-md:max-h-dvh max-md:max-w-none max-md:overscroll-contain max-md:rounded-none max-md:shadow-none" : "";
 
     // Render the modal via a portal to document.body
@@ -140,13 +140,13 @@ export default function Modal({
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="modal-title"
-                className={`w-full max-h-[calc(100vh-80px)] ${maxWidth} overflow-y-auto rounded-xl bg-white shadow-2xl ${dialogMobileClass}`}
+                className={`w-full max-h-[calc(100vh-80px)] ${maxWidth} overflow-y-auto rounded-xl bg-card shadow-2xl ${dialogMobileClass}`}
             >
 
                 {showHeader ? (
                     <>
                         <div
-                            className={`sticky top-0 z-10 flex items-center justify-between border-b border-border bg-white ${isSmall ? "px-7 py-5" : "px-9 py-5"}`}
+                            className={`sticky top-0 z-10 flex items-center justify-between border-b border-border bg-card ${isSmall ? "px-7 py-5" : "px-9 py-5"}`}
                         >
                             <div
                                 id="modal-title"
@@ -157,7 +157,7 @@ export default function Modal({
                                         <span className="max-md:hidden">{title}</span>
                                         <span className="block md:hidden">
                                             {mobileEyebrow && (
-                                                <span className="block text-[11px] font-semibold uppercase tracking-[1.5px] text-primary-700">
+                                                <span className="block text-[11px] font-semibold uppercase tracking-[1.5px] text-accent">
                                                     {mobileEyebrow}
                                                 </span>
                                             )}

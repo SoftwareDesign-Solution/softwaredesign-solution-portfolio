@@ -28,9 +28,9 @@ export default function LeistungHero({ leistung }: LeistungHeroProps) {
   return (
     <>
       <nav aria-label="Breadcrumb" className="mb-7 text-xs text-muted">
-        <Link href="/" className="transition hover:text-primary-700">Start</Link>
+        <Link href="/" className="transition hover:text-accent">Start</Link>
         <span aria-hidden="true" className="mx-2">/</span>
-        <Link href="/#leistungen" className="transition hover:text-primary-700">Leistungen</Link>
+        <Link href="/#leistungen" className="transition hover:text-accent">Leistungen</Link>
         <span aria-hidden="true" className="mx-2">/</span>
         <span aria-current="page" className="font-medium text-foreground">{leistung.titel}</span>
       </nav>
@@ -62,7 +62,7 @@ export default function LeistungHero({ leistung }: LeistungHeroProps) {
           </div>
         </div>
 
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-5.5 rounded-xl border border-border bg-white p-6 shadow-sm lg:grid-cols-1">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-5.5 rounded-xl border border-border bg-card p-6 shadow-sm lg:grid-cols-1">
           {leistung.fakten.map(({ label, value }) => (
             <div key={label}>
               <dt className="text-[11px] font-semibold uppercase tracking-[1.5px] text-muted">{label}</dt>

@@ -36,7 +36,7 @@ export default function ProjektListe({ leistung }: ProjektListeProps) {
             <div>
               <div className="text-[15px] font-semibold text-foreground">
                 {hatDetailseite(projekt) ? (
-                  <Link href={`/referenzen/${projekt.slug}`} className="hover:text-primary-700 hover:underline">
+                  <Link href={`/referenzen/${projekt.slug}`} className="hover:text-accent hover:underline">
                     {projekt.titel}
                   </Link>
                 ) : (
@@ -50,14 +50,14 @@ export default function ProjektListe({ leistung }: ProjektListeProps) {
             <div>
               <p className="text-[14.5px] leading-[1.55] text-foreground">{projekt.beschreibung}</p>
               {projekt.stack && projekt.stack.length > 0 && (
-                <div className="mt-1.5 font-mono text-xs text-primary-700">{projekt.stack.slice(0, 5).join(" · ")}</div>
+                <div className="mt-1.5 font-mono text-xs text-accent">{projekt.stack.slice(0, 5).join(" · ")}</div>
               )}
             </div>
           </li>
         ))}
       </ul>
 
-      <Link href="/referenzen" className="mt-4.5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 hover:text-primary-600">
+      <Link href="/referenzen" className="mt-4.5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-primary-600">
         Alle Referenzen
         <PfeilIcon />
       </Link>

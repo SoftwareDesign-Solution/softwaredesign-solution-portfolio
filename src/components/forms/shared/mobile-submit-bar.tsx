@@ -63,7 +63,7 @@ export default function MobileSubmitBar({
     const disabled = !consent || !turnstileToken || isSubmitting;
 
     return (
-        <div className="sticky bottom-0 z-10 flex items-center justify-between gap-4 border-t border-border bg-white px-5 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] shadow-[0_-4px_12px_rgb(0_0_0/0.06)] md:-mx-6.5 md:-mb-7 md:gap-6 md:px-9 md:py-4">
+        <div className="sticky bottom-0 z-10 flex items-center justify-between gap-4 border-t border-border bg-card px-5 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] shadow-[0_-4px_12px_rgb(0_0_0/0.06)] md:-mx-6.5 md:-mb-7 md:gap-6 md:px-9 md:py-4">
 
             <div className="min-w-0 shrink-0">
                 <div className="text-[12px] text-muted">{totalLabel}</div>

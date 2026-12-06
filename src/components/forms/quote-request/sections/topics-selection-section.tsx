@@ -151,7 +151,7 @@ export default function TopicSelectionSection({
                                 </div>
 
                                 {/* Mobil: nur der Zähler */}
-                                <span className="mt-1 shrink-0 font-mono text-[12px] text-primary-700 md:hidden" aria-live="polite">
+                                <span className="mt-1 shrink-0 font-mono text-[12px] text-accent md:hidden" aria-live="polite">
                                     {gewaehlt}/{gesamt} gewählt
                                 </span>
 
@@ -160,14 +160,14 @@ export default function TopicSelectionSection({
                                     <button
                                         type="button"
                                         onClick={() => setAll(true)}
-                                        className="h-8 rounded-sm px-2.5 text-[13px] font-semibold text-primary-700 transition-colors hover:text-primary-600"
+                                        className="h-8 rounded-sm px-2.5 text-[13px] font-semibold text-accent transition-colors hover:text-primary-600"
                                     >
                                         Alle auswählen
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setAll(false)}
-                                        className="h-8 rounded-sm px-2.5 text-[13px] font-semibold text-primary-700 transition-colors hover:text-primary-600"
+                                        className="h-8 rounded-sm px-2.5 text-[13px] font-semibold text-accent transition-colors hover:text-primary-600"
                                     >
                                         Alle abwählen
                                     </button>
@@ -194,7 +194,7 @@ export default function TopicSelectionSection({
                                     return (
                                         <div key={dayIndex} className="overflow-hidden rounded-lg border border-border">
 
-                                            <div className={`flex items-center gap-3 ${selectedCount === 0 ? "bg-surface" : "bg-white"}`}>
+                                            <div className={`flex items-center gap-3 ${selectedCount === 0 ? "bg-surface" : "bg-card"}`}>
 
                                                 {/* Desktop: Haken für den ganzen Tag direkt in der Kopfzeile */}
                                                 <label className="flex min-h-12.5 flex-1 cursor-pointer items-center gap-3.5 py-1 pl-4 max-md:hidden">
@@ -204,7 +204,7 @@ export default function TopicSelectionSection({
                                                         onChange={() => toggleWholeDay(dayIndex, allSelected)}
                                                     />
                                                     <span className="flex items-baseline gap-3">
-                                                        <span className="font-mono text-[11px] text-primary-700">TAG {dayIndex + 1}</span>
+                                                        <span className="font-mono text-[11px] text-accent">TAG {dayIndex + 1}</span>
                                                         <span className="text-[14.5px] font-semibold text-foreground">{day.titel}</span>
                                                     </span>
                                                 </label>
@@ -218,7 +218,7 @@ export default function TopicSelectionSection({
                                                     className="flex min-h-14 flex-1 items-center gap-3 py-2 pl-3.5 pr-3 text-left md:hidden"
                                                 >
                                                     <span className="flex min-w-0 flex-1 flex-col">
-                                                        <span className="font-mono text-[11px] text-primary-700">
+                                                        <span className="font-mono text-[11px] text-accent">
                                                             TAG {dayIndex + 1} · {selectedCount}/{day.inhalte.length}
                                                         </span>
                                                         <span className="text-[14.5px] font-semibold leading-5 text-foreground">{day.titel}</span>
@@ -226,7 +226,7 @@ export default function TopicSelectionSection({
                                                     <Chevron open={isOpen} />
                                                 </button>
 
-                                                <span className="whitespace-nowrap font-mono text-[11.5px] text-primary-700 max-md:hidden">
+                                                <span className="whitespace-nowrap font-mono text-[11.5px] text-accent max-md:hidden">
                                                     {selectedCount}/{day.inhalte.length}
                                                 </span>
 
@@ -252,7 +252,7 @@ export default function TopicSelectionSection({
                                                             total={day.inhalte.length}
                                                             onChange={() => toggleWholeDay(dayIndex, allSelected)}
                                                         />
-                                                        <span className="text-[13px] font-semibold text-primary-700">Ganzen Tag auswählen</span>
+                                                        <span className="text-[13px] font-semibold text-accent">Ganzen Tag auswählen</span>
                                                     </label>
 
                                                     <div className="grid grid-cols-2 gap-x-4 max-md:grid-cols-1">
@@ -299,7 +299,7 @@ export default function TopicSelectionSection({
                 <textarea
                     id={`${id}-wunschthemen`}
                     rows={2}
-                    className="w-full rounded-md border border-border bg-white px-3 py-2.5 text-[14px] text-foreground outline-none transition focus:border-primary-700 focus:ring-2 focus:ring-primary-100 resize-y mobile-form:text-[16px]"
+                    className="w-full rounded-md border border-border bg-card px-3 py-2.5 text-[14px] text-foreground outline-none transition focus:border-primary-700 focus:ring-2 focus:ring-primary-100 resize-y mobile-form:text-[16px]"
                     placeholder="z. B. React Query, Testing mit Playwright, eigene Codebasis als Übungsprojekt …"
                     aria-invalid={errors.wunschthemen ? true : undefined}
                     {...register("wunschthemen")}

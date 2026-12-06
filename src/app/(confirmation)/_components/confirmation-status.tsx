@@ -33,7 +33,7 @@ export default function ConfirmationStatus({
 }: ConfirmationStatusProps) {
     return (
         <article>
-            <div className="mb-2.5 text-xs font-semibold uppercase tracking-[1.5px] text-primary-700">
+            <div className="mb-2.5 text-xs font-semibold uppercase tracking-[1.5px] text-accent">
                 {eyebrow}
             </div>
 

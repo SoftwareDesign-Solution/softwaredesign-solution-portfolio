@@ -40,14 +40,14 @@ export default function ProjektUeberblick({ ueberblick }: ProjektUeberblickProps
       </div>
 
       {funktionen && funktionen.length > 0 && (
-        <div className="flex-[1_1_300px] self-start rounded-xl border border-border bg-white p-6 shadow-sm">
+        <div className="flex-[1_1_300px] self-start rounded-xl border border-border bg-card p-6 shadow-sm">
           <h3 className="mb-3.5 text-lg font-bold tracking-[-0.45px] text-foreground">Funktionen</h3>
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
             {funktionen.map((funktion) => (
               <li key={funktion} className="flex gap-2.5 text-[14.5px] leading-[1.45] text-foreground">
                 <svg
                   aria-hidden="true"
-                  className="mt-0.5 size-4.5 shrink-0 text-primary-700"
+                  className="mt-0.5 size-4.5 shrink-0 text-accent"
                   fill="none"
                   stroke="currentColor"
                   strokeLinecap="round"

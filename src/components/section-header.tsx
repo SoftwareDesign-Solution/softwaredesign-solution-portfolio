@@ -40,7 +40,7 @@ export default function SectionHeader({ title, children, action, description, si
     >
       <div>
         <div
-          className={`text-xs tracking-[1.5px] uppercase font-semibold text-primary-700 ${
+          className={`text-xs tracking-[1.5px] uppercase font-semibold text-accent ${
             isSmall ? "mb-2.5" : "mb-3.5"
           }`}
         >

@@ -131,7 +131,7 @@ export default async function LeistungPage({ params }: LeistungPageProps) {
         <Abschnitt id="leistungsumfang" kicker="Leistungsumfang" titel={leistung.bausteineTitel}>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {leistung.bausteine.map((baustein) => (
-              <div key={baustein.titel} className="rounded-xl border border-border bg-white px-6 py-5.5 shadow-sm">
+              <div key={baustein.titel} className="rounded-xl border border-border bg-card px-6 py-5.5 shadow-sm">
                 <h3 className="mb-2 text-lg font-bold leading-6.75 tracking-[-0.45px] text-foreground">{baustein.titel}</h3>
                 <p className="text-[14.5px] leading-[1.6] text-foreground">{baustein.beschreibung}</p>
               </div>
@@ -145,7 +145,7 @@ export default async function LeistungPage({ params }: LeistungPageProps) {
             {leistung.technologien.map((technologie) => (
               <li
                 key={technologie}
-                className="rounded-sm border border-primary-200 bg-primary-50 px-2.5 py-1.25 font-mono text-[12.5px] text-primary-700"
+                className="rounded-sm border border-primary-200 bg-primary-50 px-2.5 py-1.25 font-mono text-[12.5px] text-accent"
               >
                 {technologie}
               </li>
@@ -166,7 +166,7 @@ export default async function LeistungPage({ params }: LeistungPageProps) {
                 <Link
                   key={workshop.slug}
                   href={`/workshops/${workshop.slug}`}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-border bg-white px-5 py-4 text-foreground transition-colors hover:border-primary-200"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-5 py-4 text-foreground transition-colors hover:border-primary-200"
                 >
                   <span>
                     <span className="block text-[15px] font-semibold">{workshop.titel}</span>
@@ -174,7 +174,7 @@ export default async function LeistungPage({ params }: LeistungPageProps) {
                       {[formatDay(workshop.dauer ?? 3), workshop.format].filter(Boolean).join(" · ")}
                     </span>
                   </span>
-                  <span className="text-primary-700"><PfeilIcon /></span>
+                  <span className="text-accent"><PfeilIcon /></span>
                 </Link>
               ))}
             </div>
@@ -186,7 +186,7 @@ export default async function LeistungPage({ params }: LeistungPageProps) {
           <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {vorgehen.map((schritt, index) => (
               <li key={schritt.titel} className="border-t-2 border-primary-700 pt-4">
-                <div className="font-mono text-[13px] text-primary-700">{String(index + 1).padStart(2, "0")}</div>
+                <div className="font-mono text-[13px] text-accent">{String(index + 1).padStart(2, "0")}</div>
                 <h3 className="mb-1.5 mt-1.5 text-base font-bold text-foreground">{schritt.titel}</h3>
                 <p className="text-sm leading-[1.55] text-foreground">{schritt.beschreibung}</p>
               </li>
@@ -207,12 +207,12 @@ export default async function LeistungPage({ params }: LeistungPageProps) {
                 <Link
                   key={andere.slug}
                   href={`/leistungen/${andere.slug}`}
-                  className="block rounded-xl border border-border bg-white px-5.5 py-5 transition-colors hover:border-primary-200"
+                  className="block rounded-xl border border-border bg-card px-5.5 py-5 transition-colors hover:border-primary-200"
                 >
-                  <span className="block text-[11px] font-semibold uppercase tracking-[1.5px] text-primary-700">Leistung</span>
+                  <span className="block text-[11px] font-semibold uppercase tracking-[1.5px] text-accent">Leistung</span>
                   <span className="mt-1.5 flex items-center justify-between text-[17px] font-bold text-foreground">
                     {andere.titel}
-                    <span className="text-primary-700"><PfeilIcon /></span>
+                    <span className="text-accent"><PfeilIcon /></span>
                   </span>
                 </Link>
               ))}

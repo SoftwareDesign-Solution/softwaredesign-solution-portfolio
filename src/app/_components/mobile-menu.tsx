@@ -7,6 +7,8 @@
 
 import Link from "next/link";
 
+import ThemeToggle from "./theme-toggle";
+
 interface MobileMenuProps {
     /** Ob das Menü-Overlay eingeblendet wird. */
     isOpen: boolean;
@@ -27,21 +29,26 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 // Dunkles Overlay: Klick außerhalb des Panels schließt das Menü
                 <div className="fixed inset-0 z-30 bg-black/40 md:hidden" onClick={onClose}>
                     {/* stopPropagation, damit Klicks innerhalb des Panels das Menü nicht sofort wieder schließen */}
-                    <div className="ml-auto flex h-full w-70 flex-col gap-6 bg-white px-8 py-8 shadow-xl" onClick={(e) => e.stopPropagation()}>
+                    <div className="ml-auto flex h-full w-70 flex-col gap-6 bg-card px-8 py-8 shadow-xl" onClick={(e) => e.stopPropagation()}>
 
-                        <button
-                            type="button"
-                            aria-label="Schließen"
-                            onClick={onClose}
-                            className="self-end text-2xl leading-none text-foreground"
-                            >
-                                ×
-                        </button>
+                        <div className="flex items-center justify-between">
+                            {/* Hell/Dunkel */}
+                            <ThemeToggle />
+
+                            <button
+                                type="button"
+                                aria-label="Schließen"
+                                onClick={onClose}
+                                className="text-2xl leading-none text-foreground"
+                                >
+                                    ×
+                            </button>
+                        </div>
 
                         {/* Über mich */}
                         <Link 
                             href="/#ueber-mich" 
-                            className="dt-nav-link inline-block cursor-pointer text-foreground no-underline transition-colors duration-150 hover:text-gray-600 hover:text-bold"
+                            className="dt-nav-link inline-block cursor-pointer text-foreground no-underline transition-colors duration-150 hover:text-muted hover:text-bold"
                             onClick={onClose}
                         >
                             Über mich
@@ -50,7 +57,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                         {/* Leistungen */}
                         <Link 
                             href="/#leistungen" 
-                            className="dt-nav-link inline-block cursor-pointer text-foreground no-underline transition-colors duration-150 hover:text-gray-600 hover:text-bold"
+                            className="dt-nav-link inline-block cursor-pointer text-foreground no-underline transition-colors duration-150 hover:text-muted hover:text-bold"
                             onClick={onClose}
                         >
                             Leistungen
@@ -59,7 +66,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                         {/* Workshops */}
                         <Link 
                             href="/#workshops" 
-                            className="dt-nav-link inline-block cursor-pointer text-foreground no-underline transition-colors duration-150 hover:text-gray-600 hover:text-bold"
+                            className="dt-nav-link inline-block cursor-pointer text-foreground no-underline transition-colors duration-150 hover:text-muted hover:text-bold"
                             onClick={onClose}
                         >
                             Workshops
@@ -68,7 +75,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                         {/* Referenzen */}
                         <Link 
                             href="/referenzen" 
-                            className="dt-nav-link inline-block cursor-pointer text-foreground no-underline transition-colors duration-150 hover:text-gray-600 hover:text-bold"
+                            className="dt-nav-link inline-block cursor-pointer text-foreground no-underline transition-colors duration-150 hover:text-muted hover:text-bold"
                             onClick={onClose}
                         >
                             Referenzen
@@ -77,7 +84,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                         {/* Kontakt */}
                         <Link 
                             href="/#kontakt" 
-                            className="dt-nav-link inline-block cursor-pointer text-foreground no-underline transition-colors duration-150 hover:text-gray-600 hover:text-bold"
+                            className="dt-nav-link inline-block cursor-pointer text-foreground no-underline transition-colors duration-150 hover:text-muted hover:text-bold"
                             onClick={onClose}
                         >
                             Kontakt

@@ -8,6 +8,8 @@
 import { Turnstile, type TurnstileRef } from 'nextjs-turnstile';
 import { forwardRef } from 'react';
 
+import { useIsDarkMode } from '@/lib/use-is-dark-mode';
+
 /** Props für {@link TurnstileWidget}. */
 interface TurnstileWidgetProps {
   /** Wird mit dem erzeugten Token aufgerufen, sobald die Challenge erfolgreich gelöst wurde. */
@@ -26,6 +28,9 @@ interface TurnstileWidgetProps {
  */
 const TurnstileWidget = forwardRef<TurnstileRef, TurnstileWidgetProps>(
   ({ onSuccess, onExpire }, ref) => {
+  // Theme beim Laden passend zur Seite; ein späteres Umschalten ändert das bereits geladene Widget nicht
+  const isDark = useIsDarkMode();
+
   return (
     <Turnstile
         ref={ref}
@@ -33,7 +38,7 @@ const TurnstileWidget = forwardRef<TurnstileRef, TurnstileWidgetProps>(
         onSuccess={onSuccess}
         onExpire={onExpire}
         onError={() => console.error('Turnstile-Fehler beim Laden')}
-        theme="light"
+        theme={isDark ? "dark" : "light"}
       />
   );
   }

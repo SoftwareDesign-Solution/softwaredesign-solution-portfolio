@@ -29,7 +29,7 @@ export default function ConsentSection({ children }: ConsentSectionProps) {
     }>();
 
     return (
-        <div className="mt-6 rounded-lg border border-neutral-200 bg-white px-5 py-5">
+        <div className="mt-6 rounded-lg border border-border bg-card px-5 py-5">
                             
             {/* Label.tsx text-[13.5px] */}
             <label className="flex cursor-pointer items-start gap-2.5 text-[14px] leading-[1.55] text-foreground max-md:min-h-11 max-md:py-2.5">

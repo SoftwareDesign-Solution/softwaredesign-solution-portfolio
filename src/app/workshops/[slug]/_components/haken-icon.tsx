@@ -7,7 +7,7 @@
 
 /** Props für {@link HakenIcon}. */
 interface HakenIconProps {
-  /** Tailwind-Klassen für Farbe und Größe. Standard: `size-4.5 text-primary-700`. */
+  /** Tailwind-Klassen für Farbe und Größe. Standard: `size-4.5 text-accent`. */
   className?: string;
 }
 
@@ -18,7 +18,7 @@ interface HakenIconProps {
  * @param props - Siehe {@link HakenIconProps}
  * @returns Das SVG
  */
-export default function HakenIcon({ className = "size-4.5 text-primary-700" }: HakenIconProps) {
+export default function HakenIcon({ className = "size-4.5 text-accent" }: HakenIconProps) {
   return (
     <svg
       aria-hidden="true"

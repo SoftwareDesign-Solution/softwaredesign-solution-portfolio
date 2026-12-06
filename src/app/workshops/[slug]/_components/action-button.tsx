@@ -15,8 +15,8 @@ type ActionButtonVariant = "solid" | "outline" | "dashed";
 // Tailwind-Klassen je Variante
 const variantStyles: Record<ActionButtonVariant, string> = {
   solid: "border-[2px] border-solid border-primary-700 bg-primary-700 text-white hover:bg-primary-800 hover:border-primary-800",
-  outline: "border-[2px] border-solid border-primary-700 text-primary-700 hover:bg-primary-50",
-  dashed: "border border-dashed border-border-strong text-muted hover:border-primary-700 hover:text-primary-700",
+  outline: "border-[2px] border-solid border-primary-700 text-accent hover:bg-primary-50",
+  dashed: "border border-dashed border-border-strong text-muted hover:border-primary-700 hover:text-accent",
 };
 
 /** Props für {@link ActionButton}. */

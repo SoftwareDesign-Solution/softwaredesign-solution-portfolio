@@ -52,7 +52,7 @@ export default function BilderRaster({ projektId, bilder }: BilderRasterProps) {
         <h2 id="screenshots-titel" className="text-[18px] font-bold tracking-[-0.45px] text-foreground">
           Screenshots
         </h2>
-        <span className="font-mono text-[11px] text-primary-700">
+        <span className="font-mono text-[11px] text-accent">
           {bilder.length} {bilder.length === 1 ? "Bild" : "Bilder"}
         </span>
       </div>

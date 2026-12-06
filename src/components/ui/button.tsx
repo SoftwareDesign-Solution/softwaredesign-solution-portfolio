@@ -38,23 +38,23 @@ const VARIANT_STYLES: Record<ButtonVariant, { base: string; disabled: string }> 
     disabled: "bg-primary-700/50 text-white",
   },
   secondary: {
-    base: "border border-border bg-white text-foreground hover:bg-surface",
-    disabled: "border border-border bg-white text-muted",
+    base: "border border-border bg-card text-foreground hover:bg-surface",
+    disabled: "border border-border bg-card text-muted",
   },
   dark: {
-    base: "bg-foreground text-white hover:bg-foreground/90",
-    disabled: "bg-foreground/50 text-white",
+    base: "bg-foreground text-background hover:bg-foreground/90",
+    disabled: "bg-foreground/50 text-background",
   },
   muted: {
     base: "border border-border-strong bg-surface text-foreground hover:bg-border",
     disabled: "border border-border-strong bg-surface text-muted",
   },
   outline: {
-    base: "border-[2px] border-primary-700 text-primary-700 hover:bg-primary-50",
-    disabled: "border-[2px] border-primary-700/50 text-primary-700/50",
+    base: "border-[2px] border-primary-700 text-accent hover:bg-primary-50",
+    disabled: "border-[2px] border-primary-700/50 text-accent/50",
   },
   dashed: {
-    base: "border border-dashed border-border-strong text-muted hover:border-primary-700 hover:text-primary-700",
+    base: "border border-dashed border-border-strong text-muted hover:border-primary-700 hover:text-accent",
     disabled: "border border-dashed border-border-strong text-muted",
   },
 };

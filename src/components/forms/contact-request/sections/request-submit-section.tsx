@@ -132,7 +132,7 @@ export default function RequestSubmitSection({
                     meiner Anfrage gespeichert werden. Hinweise
                     zur Datenverarbeitung finden sich in der{" "}
                     <Link
-                        className="border-b border-primary-700 text-primary-700 no-underline"
+                        className="border-b border-primary-700 text-accent no-underline"
                         href="/datenschutz"
                         rel="noopener noreferrer"
                         target="_blank"

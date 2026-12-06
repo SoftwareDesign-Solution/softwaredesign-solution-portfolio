@@ -211,15 +211,15 @@ export default function BookingForm({
                     {/* Consent */}
                     <ConsentSection>
                         Ich bestätige die{" "}
-                        <Link href="/agb" target="_blank" rel="noopener noreferrer" className="text-primary-700 no-underline">
+                        <Link href="/agb" target="_blank" rel="noopener noreferrer" className="text-accent no-underline">
                             AGB
                         </Link>{" "}
                         inkl.{" "}
-                        <Link href="/agb#widerruf" target="_blank" rel="noopener noreferrer" className="text-primary-700 no-underline">
+                        <Link href="/agb#widerruf" target="_blank" rel="noopener noreferrer" className="text-accent no-underline">
                             Widerrufsbelehrung
                         </Link>{" "}
                         und bin mit der Verarbeitung meiner Daten gemäß{" "}
-                        <Link href="/datenschutz" target="_blank" rel="noopener noreferrer" className="text-primary-700 no-underline">
+                        <Link href="/datenschutz" target="_blank" rel="noopener noreferrer" className="text-accent no-underline">
                             Datenschutzerklärung
                         </Link>{" "}
                         einverstanden.

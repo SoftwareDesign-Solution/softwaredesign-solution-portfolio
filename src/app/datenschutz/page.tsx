@@ -21,13 +21,13 @@ export const metadata: Metadata = {
 export default function DatenschutzPage() {
     return (
         <article>
-      <div className="pt-28 px-12 pb-14 bg-white">
+      <div className="pt-28 px-12 pb-14 bg-background">
         <div className="max-w-225">
-          <div className="text-xs tracking-[1.5px] uppercase font-semibold text-primary-700 mb-4.5">
+          <div className="text-xs tracking-[1.5px] uppercase font-semibold text-accent mb-4.5">
             {"//"} Rechtliches
           </div>
           <h1 className="text-[80px] leading-none tracking-[-2.4px] font-bold mb-4 text-foreground">
-            Datenschutz<span className="text-primary-700">.</span>
+            Datenschutz<span className="text-accent">.</span>
           </h1>
           <p className="text-lg leading-[1.55] max-w-180 text-muted">
             Informationen zur Verarbeitung personenbezogener Daten gemäß DSGVO.
@@ -35,11 +35,11 @@ export default function DatenschutzPage() {
         </div>
       </div>
  
-      <div className="pt-6 px-12 pb-24 bg-white">
+      <div className="pt-6 px-12 pb-24 bg-background">
         <div className="max-w-205">
           {/* Inhaltsverzeichnis */}
           <div className="bg-surface py-5 px-6 rounded mb-8 text-sm leading-[1.9]">
-            <div className="font-mono text-[11px] text-primary-700 tracking-[1.5px] uppercase mb-2">
+            <div className="font-mono text-[11px] text-accent tracking-[1.5px] uppercase mb-2">
               {"//"} Inhalt
             </div>
             <Link href="#verLinkntwortlicher" className="block text-foreground no-underline">

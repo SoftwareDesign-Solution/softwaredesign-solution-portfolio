@@ -42,19 +42,19 @@ export default function KontaktBand({
   id,
 }: KontaktBandProps) {
   return (
-    <section id={id} aria-labelledby="kontakt-band-titel" className="scroll-mt-18 bg-primary-950 py-16 text-white">
+    <section id={id} aria-labelledby="kontakt-band-titel" className="scroll-mt-18 bg-primary-950 py-16 text-white dark:border-y dark:border-primary-200">
       <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-6 px-6 md:px-12">
         <div className="max-w-150">
           <Kicker hell>{kicker}</Kicker>
           <h2 id="kontakt-band-titel" className="mb-2.5 text-[30px] font-bold tracking-[-0.8px]">
             {titel}
           </h2>
-          <p className="text-base leading-[1.55] text-primary-100">{text}</p>
+          <p className="text-base leading-[1.55] text-on-primary-muted">{text}</p>
         </div>
 
         <Link
           href={href}
-          className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-3.5 text-sm font-semibold text-primary-950 transition-colors hover:bg-primary-50"
+          className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-3.5 text-sm font-semibold text-primary-950 transition-colors hover:bg-on-primary-muted"
         >
           {ctaText}
           <PfeilIcon />

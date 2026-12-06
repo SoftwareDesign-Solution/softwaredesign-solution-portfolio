@@ -53,7 +53,7 @@ export default function RequestTypeSection() {
                             className={`flex cursor-pointer flex-col gap-1 rounded-lg border p-4 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary-700 ${
                                 checked
                                     ? "border-primary-700 bg-primary-50"
-                                    : "border-border bg-white hover:border-border-strong"
+                                    : "border-border bg-card hover:border-border-strong"
                             }`}
                         >
                             <span className="flex items-center gap-2.5">

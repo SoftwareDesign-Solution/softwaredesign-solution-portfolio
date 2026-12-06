@@ -223,7 +223,7 @@ export function Select<TValue extends string = string>({
           onKeyDown={handleButtonKeyDown}
           className={[
             // mobile-form: unter 768px 16px Schrift (kein iOS-Zoom) und 46px Höhe, nur in .mobile-form
-            'grid w-full cursor-default grid-cols-1 rounded-md bg-white px-3 py-2.5 text-left text-foreground outline-1 -outline-offset-1 sm:text-sm/6 mobile-form:h-11.5 mobile-form:items-center mobile-form:text-[16px]',
+            'grid w-full cursor-default grid-cols-1 rounded-md bg-card px-3 py-2.5 text-left text-foreground outline-1 -outline-offset-1 sm:text-sm/6 mobile-form:h-11.5 mobile-form:items-center mobile-form:text-[16px]',
             error
               ? 'outline-error-500 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-error-600'
               : 'outline-border focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-700',
@@ -256,7 +256,7 @@ export function Select<TValue extends string = string>({
             tabIndex={-1}
             aria-activedescendant={options[activeIndex] ? `${listboxId}-option-${activeIndex}` : undefined}
             onKeyDown={handleListKeyDown}
-            className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-xl bg-white py-1 text-base shadow-sm outline-1 outline-black/5 sm:text-sm"
+            className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-xl bg-card py-1 text-base shadow-sm outline-1 outline-border sm:text-sm"
           >
             {options.map((option, index) => {
               const isSelected = option.value === value
@@ -290,7 +290,7 @@ export function Select<TValue extends string = string>({
                   {/*isSelected && (
                     <span
                       className={`absolute inset-y-0 right-0 flex items-center pr-4 ${
-                        isActive ? 'text-white' : 'text-primary-700'
+                        isActive ? 'text-white' : 'text-accent'
                       }`}
                     >
                       <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="size-5">

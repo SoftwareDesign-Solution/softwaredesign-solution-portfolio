@@ -53,14 +53,14 @@ export default function AnfragePage() {
                 <aside aria-label="Ablauf und Kontakt">
                     <div className="sticky top-24 flex flex-col gap-5">
 
-                        <div className="rounded-xl border border-border bg-white p-6 shadow-sm">
-                            <div className="text-[11px] font-semibold uppercase tracking-[1.5px] text-primary-700">
+                        <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
+                            <div className="text-[11px] font-semibold uppercase tracking-[1.5px] text-accent">
                                 So geht es weiter
                             </div>
                             <ol className="m-0 mt-4 flex list-none flex-col gap-4 p-0">
                                 {NAECHSTE_SCHRITTE.map((schritt, index) => (
                                     <li key={schritt.titel} className="flex gap-3.5">
-                                        <span className="pt-0.5 font-mono text-xs text-primary-700">{String(index + 1).padStart(2, "0")}</span>
+                                        <span className="pt-0.5 font-mono text-xs text-accent">{String(index + 1).padStart(2, "0")}</span>
                                         <span>
                                             <span className="block text-[14.5px] font-bold text-foreground">{schritt.titel}</span>
                                             <span className="block text-[13.5px] leading-normal text-foreground">{schritt.beschreibung}</span>
@@ -70,7 +70,7 @@ export default function AnfragePage() {
                             </ol>
                         </div>
 
-                        <div className="flex items-center gap-4 rounded-xl border border-border bg-white p-5">
+                        <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-5">
                             {/* Initialen, bis ein Porträtfoto eingebunden ist */}
                             <div aria-hidden="true" className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary-100 text-lg font-bold text-primary-900">
                                 MK
@@ -80,7 +80,7 @@ export default function AnfragePage() {
                                 <div className="text-[13px] text-muted">Lieber direkt per E-Mail?</div>
                                 <a
                                     href="mailto:mail@softwaredesign-solution.de"
-                                    className="mt-0.5 inline-block text-[13px] font-semibold text-primary-700 wrap-anywhere hover:text-primary-600"
+                                    className="mt-0.5 inline-block text-[13px] font-semibold text-accent wrap-anywhere hover:text-primary-600"
                                 >
                                     mail@softwaredesign-solution.de
                                 </a>

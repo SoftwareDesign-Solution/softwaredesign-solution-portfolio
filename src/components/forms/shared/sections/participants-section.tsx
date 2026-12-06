@@ -98,7 +98,7 @@ export default function ParticipantsSection({
                             className="grid grid-cols-1 md:grid-cols-[36px_1fr_1fr_1.4fr] items-center gap-2.5 "
                         >
 
-                            <div className="font-mono text-[12px] tracking-wide text-neutral-500">
+                            <div className="font-mono text-[12px] tracking-wide text-muted">
                                 {String(index + 1).padStart(2, "0")}
                             </div>
 

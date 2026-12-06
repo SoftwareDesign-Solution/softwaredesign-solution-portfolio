@@ -32,7 +32,7 @@ export default function ProjectNav({ vorheriges, naechstes }: ProjectNavProps) {
   }
 
   const karte =
-    "block rounded-lg border border-border bg-white px-4 py-3 transition-shadow hover:shadow-md";
+    "block rounded-lg border border-border bg-card px-4 py-3 transition-shadow hover:shadow-md";
   const kicker = "mb-1 block text-[10px] font-semibold uppercase tracking-[1.5px] text-muted";
 
   return (

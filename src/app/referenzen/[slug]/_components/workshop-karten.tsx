@@ -40,9 +40,9 @@ export default function WorkshopKarten({ workshops }: WorkshopKartenProps) {
           <Link
             key={workshop.slug}
             href={`/workshops/${workshop.slug}`}
-            className="flex flex-col rounded-xl border border-border bg-white p-6 text-foreground shadow-sm transition-colors hover:border-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
+            className="flex flex-col rounded-xl border border-border bg-card p-6 text-foreground shadow-sm transition-colors hover:border-primary-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
           >
-            {workshop.tag && <span className="font-mono text-xs text-primary-700">{workshop.tag}</span>}
+            {workshop.tag && <span className="font-mono text-xs text-accent">{workshop.tag}</span>}
 
             <span className="mt-2.5 text-[19px] font-bold tracking-[-0.45px]">{workshop.titel}</span>
 
@@ -66,7 +66,7 @@ export default function WorkshopKarten({ workshops }: WorkshopKartenProps) {
                   <span className="text-muted">Preis auf Anfrage</span>
                 )}
               </span>
-              <span aria-hidden="true" className="text-[13px] font-semibold text-primary-700">Details →</span>
+              <span aria-hidden="true" className="text-[13px] font-semibold text-accent">Details →</span>
             </span>
           </Link>
         );

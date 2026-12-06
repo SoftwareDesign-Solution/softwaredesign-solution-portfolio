@@ -21,7 +21,7 @@ interface KickerProps {
  * @returns Der Kicker
  */
 export default function Kicker({ children, hell = false }: KickerProps) {
-  const farbe = hell ? "text-primary-100" : "text-primary-700";
+  const farbe = hell ? "text-on-primary-muted" : "text-accent";
   const punkt = hell ? "bg-primary-100" : "bg-primary-700";
 
   return (

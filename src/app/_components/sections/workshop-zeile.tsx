@@ -75,7 +75,7 @@ export default function WorkshopZeile({ workshop }: WorkshopZeileProps) {
                     )}
                 </span>
 
-                <span aria-hidden="true" className="w-18 text-right text-[13px] font-semibold text-primary-700">
+                <span aria-hidden="true" className="w-18 text-right text-[13px] font-semibold text-accent">
                     Details →
                 </span>
 

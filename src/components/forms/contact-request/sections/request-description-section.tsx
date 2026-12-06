@@ -62,7 +62,7 @@ export default function RequestDescriptionSection() {
             <textarea
                 aria-label="Beschreibung Ihres Anliegens"
                 placeholder={PLATZHALTER[anfrageArt] ?? PLATZHALTER.projekt}
-                className="min-h-45 w-full resize-y rounded-md border border-border bg-white px-3 py-2.5 text-sm leading-[1.55] text-foreground outline-none transition focus:border-primary-700 focus:ring-2 focus:ring-primary-100"
+                className="min-h-45 w-full resize-y rounded-md border border-border bg-card px-3 py-2.5 text-sm leading-[1.55] text-foreground outline-none transition focus:border-primary-700 focus:ring-2 focus:ring-primary-100"
                 maxLength={MAX_MESSAGE_LENGTH}
                 {...register("nachricht")}
             />

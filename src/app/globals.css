@@ -14,8 +14,26 @@
   }
 }
 
+/*
+ * Dark Mode: aktiv, sobald <html> die Klasse "dark" trägt. Gesetzt vom Inline-Skript in
+ * theme-script.tsx (vor dem ersten Rendern) und vom Umschalter im Header (theme-toggle.tsx).
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --container-page: 1440px;
+
+  /* Flächen — im hellen Modus beide weiß, im Dark Mode ist die Karte heller als die Seite */
+  --color-background: #ffffff;   /* Seiten-Hintergrund (body, Header) */
+  --color-card: #ffffff;         /* Karten, Modals, Sidebar, Eingabefelder */
+
+  /* Akzent für Text — Links, Kicker, Tech-Zeilen. Getrennt von primary-700, weil Text im
+     Dark Mode ein helleres Blau braucht als Buttons (sonst zu wenig Kontrast) */
+  --color-accent: #1565a5;
+  --color-accent-hover: #11528a;
+
+  /* Text auf dauerhaft dunklen Flächen (Kontakt-Band), in beiden Modi gleich */
+  --color-on-primary-muted: #dce8f2;
   
   /* Primary — Buttons, Links, Fokus-Ringe, aktive Zustände (Termin-Auswahl-Radio), Preis-Summary-Kicker */
   --color-primary-50:  #eff4f9;  /* helle Flächen-Hintergründe, z.B. ausgewählte Termin-Karte */
@@ -59,6 +77,52 @@
   --color-overlay: #0a1420f0;         /* Lightbox-Hintergrund, fast deckend, leicht blau getönt */
   --color-on-overlay: #ffffff;        /* Text/Icons in der Lightbox */
   --color-on-overlay-muted: #b8c2cc;  /* Bildzähler, Bildunterschrift in der Lightbox */
+}
+
+/*
+ * Dark-Mode-Werte: dieselben Token-Namen, zweiter Wertesatz. Komponenten behalten ihre Klassen
+ * (bg-card, text-foreground, border-border …), nur die Werte wechseln. Kontraste geprüft:
+ * foreground ≈ 15:1, muted ≈ 7:1, accent ≈ 8:1 auf background; Weiß auf primary-700 ≈ 5:1.
+ */
+.dark {
+  color-scheme: dark;
+
+  --color-background: #0e141b;
+  --color-card: #151d27;
+
+  --color-accent: #7fb0d8;
+  --color-accent-hover: #a9c8e2;
+
+  --color-primary-50:  #12273b;  /* ausgewählte Termin-Karte, Badges */
+  --color-primary-100: #1e3a56;  /* Chips, Fokus-Ring */
+  --color-primary-200: #2f5578;  /* Hover-Rahmen */
+  --color-primary-300: #4a77a0;
+  --color-primary-600: #a9c8e2;  /* Hover-Text auf dunklem Grund */
+  --color-primary-700: #2871ac;  /* Buttons, aktive Rahmen — Weiß darauf ≈ 5:1 */
+  --color-primary-800: #3478b4;  /* Button-Hover, im Dunkeln heller statt dunkler */
+  --color-primary-900: #cfe0ef;  /* Text auf primary-50/100 */
+  --color-primary-950: #0b2238;  /* Kontakt-Band */
+
+  --color-surface: #1c2632;
+  --color-foreground: #e6ebf1;
+  --color-muted: #95a3b3;
+  --color-border: #263241;
+  --color-border-strong: #344357;
+
+  --color-error-50:  #3a1a1a;
+  --color-error-500: #e5625b;
+  --color-error-600: #f08a84;
+  --color-error-700: #f5a8a3;
+
+  --color-success-50:  #13301f;
+  --color-success-500: #3fb86f;
+  --color-success-600: #5cc98a;
+  --color-success-700: #7fd6a3;
+
+  --color-warning-50:  #33270f;
+  --color-warning-500: #e0a23a;
+  --color-warning-600: #e8b65c;
+  --color-warning-700: #f0c97f;
 }
 
 body {

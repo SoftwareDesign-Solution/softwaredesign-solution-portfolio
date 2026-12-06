@@ -98,7 +98,7 @@ export default function SummarySection({ title, mobileTitle, workshop, noTerminL
     return (
         <div className="mt-5 rounded-[10px] bg-surface px-6 py-5.5 max-md:px-4 max-md:py-4.5">
         
-            <div className="mb-3.5 text-[11px] font-semibold uppercase tracking-[1.5px] text-primary-700">
+            <div className="mb-3.5 text-[11px] font-semibold uppercase tracking-[1.5px] text-accent">
                 {mobileTitle ? (
                     <>
                         <span className="max-md:hidden">{title}</span>

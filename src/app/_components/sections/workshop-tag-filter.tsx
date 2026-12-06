@@ -48,7 +48,7 @@ export default function WorkshopTagFilter({ tags, totalCount, activeTag, onFilte
                         className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 ${
                             isActive
                                 ? "border-primary-700 bg-primary-700 text-white hover:border-primary-800 hover:bg-primary-800"
-                                : "border-border-strong bg-white text-foreground hover:border-primary-200 hover:bg-primary-50 hover:text-primary-900"
+                                : "border-border-strong bg-card text-foreground hover:border-primary-200 hover:bg-primary-50 hover:text-primary-900"
                         }`}
                     >
                         {name ?? "Alle"} <span className="opacity-70">({count})</span>

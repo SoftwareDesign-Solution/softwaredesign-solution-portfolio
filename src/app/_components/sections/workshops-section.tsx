@@ -31,7 +31,7 @@ export default function WorkshopsSection({ workshops }: WorkshopsSectionProps) {
             <SectionHeader
                 title="Workshops"
                 action={
-                    <Link href="/anfrage" className="text-sm font-semibold text-primary-700 hover:text-primary-600">
+                    <Link href="/anfrage" className="text-sm font-semibold text-accent hover:text-primary-600">
                         Inhouse-Angebot anfordern <span aria-hidden="true">→</span>
                     </Link>
                 }

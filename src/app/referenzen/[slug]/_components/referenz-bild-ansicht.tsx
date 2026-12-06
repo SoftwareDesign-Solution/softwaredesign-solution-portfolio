@@ -55,7 +55,7 @@ export default function ReferenzBildAnsicht({
 
       <nav
         aria-label="Bildnavigation"
-        className="mt-5 flex items-center justify-between text-sm font-semibold text-primary-700"
+        className="mt-5 flex items-center justify-between text-sm font-semibold text-accent"
       >
         {index > 0 ? (
           <Link href={href(index - 1)} replace>

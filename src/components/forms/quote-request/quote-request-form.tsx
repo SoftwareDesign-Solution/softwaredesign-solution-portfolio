@@ -223,7 +223,7 @@ export default function QuoteRequestForm({
                         {/* Consent */}
                         <ConsentSection>
                             Ich bin mit der Verarbeitung meiner Daten gemäß{" "}
-                            <Link href="/datenschutz" target="_blank" rel="noopener noreferrer" className="text-primary-700 no-underline">
+                            <Link href="/datenschutz" target="_blank" rel="noopener noreferrer" className="text-accent no-underline">
                                 Datenschutzerklärung
                             </Link>{" "}
                             einverstanden.

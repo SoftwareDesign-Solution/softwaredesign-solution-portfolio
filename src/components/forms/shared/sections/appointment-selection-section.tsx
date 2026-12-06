@@ -42,12 +42,12 @@ interface AppointmentSelectionSectionProps {
 /** Rahmen und Hintergrund einer Termin-Karte, je nach Auswahl- und Verfügbarkeitszustand. */
 function cardStateClass(checked: boolean, disabled = false): string {
     if (disabled) {
-        return "cursor-not-allowed border-border bg-white opacity-60";
+        return "cursor-not-allowed border-border bg-card opacity-60";
     }
 
     return checked
         ? "cursor-pointer border-primary-700 bg-primary-50"
-        : "cursor-pointer border-border bg-white hover:border-border-strong";
+        : "cursor-pointer border-border bg-card hover:border-border-strong";
 }
 
 /**
@@ -125,7 +125,7 @@ export default function AppointmentSelectionSection({
                                     className={`grid w-full grid-cols-[24px_1fr_auto] items-center gap-3.5 rounded-lg border-[1.5px] px-4 py-3.5 transition-colors ${cardStateClass(checked, disabled)}`}
                                 >
                                     
-                                    <span className="relative h-4.5 w-4.5 rounded-full border-2 border-primary-700 bg-white">
+                                    <span className="relative h-4.5 w-4.5 rounded-full border-2 border-primary-700 bg-card">
                                         {checked && (
                                             <span className="absolute inset-0.75 rounded-full bg-primary-700" />
                                         )}
@@ -185,7 +185,7 @@ export default function AppointmentSelectionSection({
                                 className={`grid w-full grid-cols-[24px_1fr] items-center gap-3.5 rounded-lg border-[1.5px] px-4 py-3.5 transition-colors ${cardStateClass(terminNachAbsprache)}`}
                             >
 
-                                <span className="relative h-4.5 w-4.5 rounded-full border-2 border-primary-700 bg-white">
+                                <span className="relative h-4.5 w-4.5 rounded-full border-2 border-primary-700 bg-card">
                                     {terminNachAbsprache && (
                                         <span className="absolute inset-0.75 rounded-full bg-primary-700" />
                                     )}

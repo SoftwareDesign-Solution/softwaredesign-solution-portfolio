@@ -42,16 +42,16 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
       <body>
         <div className="px-12 pt-30 pb-35 text-center">
           <div className="mx-auto max-w-180">
-            <div className="mb-6 font-mono text-xs uppercase tracking-[1.5px] text-primary-700">
+            <div className="mb-6 font-mono text-xs uppercase tracking-[1.5px] text-accent">
               {"//"} Kritischer Fehler
             </div>
 
             <div className="mb-2 text-[200px] font-extrabold leading-[0.9] tracking-[-8px] text-foreground">
-              5<span className="text-primary-700">0</span>0
+              5<span className="text-accent">0</span>0
             </div>
 
             <h1 className="mt-6 mb-4 text-[40px] font-bold leading-[1.1] tracking-[-1.2px] text-foreground">
-              Da ist grundlegend etwas schiefgelaufen<span className="text-primary-700">.</span>
+              Da ist grundlegend etwas schiefgelaufen<span className="text-accent">.</span>
             </h1>
 
             <p className="mx-auto mb-9 max-w-120 text-[17px] leading-[1.55] text-muted">

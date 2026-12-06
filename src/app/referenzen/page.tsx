@@ -41,12 +41,12 @@ function ProjektZeile({
   return (
     <div className={`flex gap-3.5 py-3.5 ${istErstes ? "" : "border-t border-border"}`}>
       {projekt.jahr && (
-        <div className="mt-0.5 w-16 shrink-0 font-mono text-[11px] text-primary-700">{projekt.jahr}</div>
+        <div className="mt-0.5 w-16 shrink-0 font-mono text-[11px] text-accent">{projekt.jahr}</div>
       )}
       <div>
         <div className="mb-1 text-[14.5px] font-semibold text-foreground">
           {detail ? (
-            <Link href={`/referenzen/${projekt.slug}`} className="hover:text-primary-700 hover:underline">
+            <Link href={`/referenzen/${projekt.slug}`} className="hover:text-accent hover:underline">
               {projekt.titel}
             </Link>
           ) : (
@@ -57,7 +57,7 @@ function ProjektZeile({
               href={projekt.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-[11px] font-normal text-primary-700 hover:underline"
+              className="font-mono text-[11px] font-normal text-accent hover:underline"
             >
               GitHub ↗
             </Link>
@@ -65,12 +65,12 @@ function ProjektZeile({
         </div>
         <p className="text-[13px] leading-normal text-muted">{projekt.beschreibung}</p>
         {projekt.stack && projekt.stack.length > 0 && (
-          <p className="mt-1.5 font-mono text-[11px] text-primary-700">{projekt.stack.join(" · ")}</p>
+          <p className="mt-1.5 font-mono text-[11px] text-accent">{projekt.stack.join(" · ")}</p>
         )}
         {detail && (
           <Link
             href={`/referenzen/${projekt.slug}`}
-            className="mt-2 inline-block font-mono text-[11px] text-primary-700 hover:underline"
+            className="mt-2 inline-block font-mono text-[11px] text-accent hover:underline"
           >
             Details &amp; Screenshots{anzahlBilder ? ` (${anzahlBilder})` : ""} →
           </Link>
@@ -89,7 +89,7 @@ function ProjektZeile({
  */
 function KundenKarte({ kunde }: { kunde: ReferenzKunde }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
       <div className="px-6 py-5">
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
@@ -127,9 +127,9 @@ function KundenKarte({ kunde }: { kunde: ReferenzKunde }) {
 export default function ReferenzenPage() {
   return (
     <article className="min-h-screen">
-      <div className="mx-auto max-w-6xl px-6 py-16">
+      <div className="mx-auto max-w-page px-6 py-16">
         <div className="mb-12">
-          <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[1.5px] text-primary-700">
+          <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[1.5px] text-accent">
             <span className="h-2 w-2 rounded-full bg-primary-700" />
             Referenzen
           </div>

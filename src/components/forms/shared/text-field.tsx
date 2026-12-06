@@ -15,7 +15,7 @@ export default function TextField({ className, ...props }: React.InputHTMLAttrib
 
     return (
         <input
-            className={`w-full rounded-md border border-border bg-white px-3 py-2.5 text-[14px] text-foreground outline-none transition focus:border-primary-700 focus:ring-2 focus:ring-primary-100 mobile-form:h-11.5 mobile-form:text-[16px] ${className ?? ""}`}
+            className={`w-full rounded-md border border-border bg-card px-3 py-2.5 text-[14px] text-foreground outline-none transition focus:border-primary-700 focus:ring-2 focus:ring-primary-100 mobile-form:h-11.5 mobile-form:text-[16px] ${className ?? ""}`}
             {...props}
         />
     );

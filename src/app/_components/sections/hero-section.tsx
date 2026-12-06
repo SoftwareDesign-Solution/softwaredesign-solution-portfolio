@@ -114,7 +114,7 @@ export default function HeroSection({ workshops }: HeroSectionProps) {
                         PDF · Projekte, Technologien und Werdegang · Stand 11/2026
                     </p>
 
-                    <p className="mt-8 font-mono text-xs leading-[1.6] text-primary-700">
+                    <p className="mt-8 font-mono text-xs leading-[1.6] text-accent">
                         .NET · React · Vue.js · Angular · Laravel · Node.js · SAP Business One · coresuite
                     </p>
                 </div>
@@ -134,7 +134,7 @@ export default function HeroSection({ workshops }: HeroSectionProps) {
                         {naechsteWorkshops[0] && (
                             <Link
                                 href={`/workshops/${naechsteWorkshops[0].workshop.slug}`}
-                                className="absolute bottom-0 left-0 flex items-center gap-3.5 rounded-xl border border-border bg-white px-4.5 py-3.5 shadow-lg transition-colors hover:border-primary-200 lg:-left-8"
+                                className="absolute bottom-0 left-0 flex items-center gap-3.5 rounded-xl border border-border bg-card px-4.5 py-3.5 shadow-lg transition-colors hover:border-primary-200 lg:-left-8"
                             >
                                 <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-success-500" />
                                 <span>
@@ -143,7 +143,7 @@ export default function HeroSection({ workshops }: HeroSectionProps) {
                                         {naechsteWorkshops[0].workshop.titel} · {formatDateRange(naechsteWorkshops[0].termin!.datumVon, naechsteWorkshops[0].termin!.datumBis)}
                                     </span>
                                 </span>
-                                <span aria-hidden="true" className="text-primary-700">→</span>
+                                <span aria-hidden="true" className="text-accent">→</span>
                             </Link>
                         )}
                     </div>
@@ -151,12 +151,12 @@ export default function HeroSection({ workshops }: HeroSectionProps) {
                 ) : naechsteWorkshops.length > 0 ? (
 
                     /* Ohne Foto: die nächsten Termine als Karte */
-                    <aside aria-label="Nächste Workshops" className="rounded-xl border border-border bg-white p-6 shadow-lg">
-                        <div className="text-[11px] font-semibold uppercase tracking-[1.5px] text-primary-700">Nächste Workshops</div>
+                    <aside aria-label="Nächste Workshops" className="rounded-xl border border-border bg-card p-6 shadow-lg">
+                        <div className="text-[11px] font-semibold uppercase tracking-[1.5px] text-accent">Nächste Workshops</div>
                         <ul className="m-0 mt-3 list-none p-0">
                             {naechsteWorkshops.map(({ workshop, termin }) => (
                                 <li key={workshop.id} className="border-b border-border">
-                                    <Link href={`/workshops/${workshop.slug}`} className="flex items-center justify-between gap-3 py-3.5 text-foreground transition-colors hover:text-primary-700">
+                                    <Link href={`/workshops/${workshop.slug}`} className="flex items-center justify-between gap-3 py-3.5 text-foreground transition-colors hover:text-accent">
                                         <span>
                                             <span className="block text-[15px] font-semibold">{workshop.titel}</span>
                                             <span className="mt-0.5 block text-[13px] text-muted">
@@ -164,7 +164,7 @@ export default function HeroSection({ workshops }: HeroSectionProps) {
                                             </span>
                                         </span>
                                         {Number(workshop.preis) > 0 && (
-                                            <span className="whitespace-nowrap text-[13px] font-semibold text-primary-700">
+                                            <span className="whitespace-nowrap text-[13px] font-semibold text-accent">
                                                 ab {formatPrice(Number(workshop.preis))}
                                             </span>
                                         )}
@@ -172,7 +172,7 @@ export default function HeroSection({ workshops }: HeroSectionProps) {
                                 </li>
                             ))}
                         </ul>
-                        <Link href="#workshops" className="mt-3.5 inline-block text-[13px] font-semibold text-primary-700 hover:text-primary-600">
+                        <Link href="#workshops" className="mt-3.5 inline-block text-[13px] font-semibold text-accent hover:text-primary-600">
                             Alle {workshops.length} Workshops →
                         </Link>
                     </aside>

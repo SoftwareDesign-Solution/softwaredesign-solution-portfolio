@@ -20,7 +20,7 @@ interface TechStackProps {
 }
 
 // Chip-Stil im Stil der Leistungsseiten
-const CHIP = "rounded-sm border border-primary-200 bg-primary-50 px-2 py-1 font-mono text-[11.5px] text-primary-700";
+const CHIP = "rounded-sm border border-primary-200 bg-primary-50 px-2 py-1 font-mono text-[11.5px] text-accent";
 
 /**
  * Zeigt den Tech-Stack. Mit `gruppen` als Abschnitt mit Kicker, Überschrift und je einer
@@ -41,7 +41,7 @@ export default function TechStack({ stack, gruppen, titel = "Womit es gebaut ist
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {gruppen.map((gruppe) => (
-            <div key={gruppe.name} className="rounded-xl border border-border bg-white px-6 py-5">
+            <div key={gruppe.name} className="rounded-xl border border-border bg-card px-6 py-5">
               <h3 className="mb-3 text-[15px] font-bold text-foreground">{gruppe.name}</h3>
               <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
                 {gruppe.technologien.map((technologie) => (
