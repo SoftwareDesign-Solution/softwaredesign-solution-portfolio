@@ -7,6 +7,7 @@
  */
 
 import Link from "next/link";
+import type { CSSProperties } from "react";
 
 import Abschnitt from "@/components/abschnitt";
 import FaqListe from "@/components/faq-liste";
@@ -120,7 +121,11 @@ export default function WorkshopDetails(workshop: Workshop) {
 
                                     <h3 className="mb-3.5 mt-1 text-xl font-bold tracking-[-0.45px] text-foreground">{tag.titel}</h3>
 
-                                    <ul className="m-0 grid list-none grid-cols-1 gap-x-6 p-0 sm:grid-cols-2">
+                                    {/* Ab sm zweispaltig, aber spaltenweise gefüllt (01–03 links, 04–06 rechts), damit man den Ablauf von oben nach unten liest */}
+                                    <ul
+                                        className="m-0 grid list-none grid-cols-1 gap-x-6 p-0 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-[repeat(var(--zeilen),auto)]"
+                                        style={{ "--zeilen": Math.ceil(inhalte.length / 2) } as CSSProperties}
+                                    >
                                         {inhalte.map((punkt, punktIndex) => (
                                             <li key={punkt} className="flex gap-2.5 border-b border-border py-2 text-[14.5px] leading-[1.45] text-foreground">
                                                 <span className="pt-0.5 font-mono text-[11px] text-muted">{nummer(punktIndex)}</span>
