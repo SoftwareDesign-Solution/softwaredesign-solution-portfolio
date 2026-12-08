@@ -1,7 +1,7 @@
 /**
  * @file page.tsx
  * @description Interne Styleguide-/Design-System-Seite (/design-system): zeigt
- * Farbpalette, Typografie, Buttons, Formularelemente und Cards zur Referenz
+ * Farbpalette, Dark-Mode-Tokens, Typografie, Buttons, Formularelemente und Cards zur Referenz
  * während der Entwicklung. Nicht Teil der öffentlichen Website-Navigation.
  * @module app/design-system/page
  * @author Manuel Kübler <mail@softwaredesign-solution.de>
@@ -140,6 +140,105 @@ function InlineSwatchGrid({ title, swatches }: { title: string; swatches: Swatch
   );
 }
 
+/** Ein Token mit hellem und dunklem Wert für die Dark-Mode-Übersicht. */
+interface ThemeToken {
+  token: string;
+  hell: string;
+  dunkel: string;
+  einsatz: string;
+}
+
+// Werte aus globals.css: @theme (hell) und .dark (dunkel). Bei Änderungen dort hier mitpflegen.
+const THEME_TOKENS: ThemeToken[] = [
+  { token: "background", hell: "#ffffff", dunkel: "#0e141b", einsatz: "Seitenhintergrund, Header" },
+  { token: "card", hell: "#ffffff", dunkel: "#151d27", einsatz: "Karten, Modals, Sidebar, Eingabefelder" },
+  { token: "surface", hell: "#f2f2f2", dunkel: "#1c2632", einsatz: "Sekundäre Buttons, Preisbox, Teilnehmer-Zeilen" },
+  { token: "border", hell: "#e5e5e5", dunkel: "#263241", einsatz: "Karten- und Trennlinien" },
+  { token: "border-strong", hell: "#d0d0d0", dunkel: "#344357", einsatz: "Eingabefelder, gestrichelte Buttons" },
+  { token: "foreground", hell: "#2b2b2b", dunkel: "#e6ebf1", einsatz: "Haupttext, Überschriften" },
+  { token: "muted", hell: "#7a7a7a", dunkel: "#95a3b3", einsatz: "Meta-Infos, Hinweise, Platzhalter" },
+  { token: "accent", hell: "#1565a5", dunkel: "#7fb0d8", einsatz: "Links, Kicker, Tech-Zeilen (Text)" },
+  { token: "accent-hover", hell: "#11528a", dunkel: "#a9c8e2", einsatz: "Hover auf Links" },
+  { token: "primary-700", hell: "#1565a5", dunkel: "#2871ac", einsatz: "Primäre Buttons, aktive Rahmen" },
+  { token: "primary-800", hell: "#11528a", dunkel: "#3478b4", einsatz: "Button-Hover (im Dunkeln heller)" },
+  { token: "primary-50", hell: "#eff4f9", dunkel: "#12273b", einsatz: "Gewählte Termin-Karte" },
+  { token: "primary-100", hell: "#dce8f2", dunkel: "#1e3a56", einsatz: "Badges, Chips, Fokus-Ring" },
+  { token: "primary-950", hell: "#093055", dunkel: "#0b2238", einsatz: "Kontakt-Band" },
+  { token: "on-primary-muted", hell: "#dce8f2", dunkel: "#dce8f2", einsatz: "Text auf dem Kontakt-Band (in beiden gleich)" },
+  { token: "success-500", hell: "#2f9e5b", dunkel: "#3fb86f", einsatz: "Status „Plätze frei“" },
+  { token: "warning-500", hell: "#c68a2e", dunkel: "#e0a23a", einsatz: "Status „Restplätze“" },
+  { token: "error-500", hell: "#e0473f", dunkel: "#e5625b", einsatz: "Status „Ausgebucht“, Fehler-Icons" },
+  { token: "error-600", hell: "#c8362e", dunkel: "#f08a84", einsatz: "Fehlertext unter Formularfeldern" },
+];
+
+/**
+ * Farbfeld mit Hex-Wert für die Dark-Mode-Tabelle. Bewusst mit festem Hex statt Token-Klasse,
+ * damit die Spalte „Hell“ auch bei aktivem Dark Mode den hellen Wert zeigt.
+ *
+ * @param props.hex - Der darzustellende Farbwert
+ * @returns Farbfeld mit Beschriftung
+ */
+function TokenFarbe({ hex }: { hex: string }) {
+  return (
+    <span className="inline-flex items-center gap-2.5">
+      <span aria-hidden="true" className="size-5 shrink-0 rounded border border-black/10" style={{ backgroundColor: hex }} />
+      <span className="font-mono text-[12px] text-foreground">{hex}</span>
+    </span>
+  );
+}
+
+/**
+ * Tabelle aller Tokens mit hellem und dunklem Wert und ihrem Einsatz.
+ *
+ * @returns Die Dark-Mode-Übersicht
+ */
+function DarkModeTokens() {
+  return (
+    <>
+      <p className="mb-6 max-w-160 text-[15px] leading-[1.6] text-muted">
+        Die Komponenten behalten ihre Klassen (<code className="font-mono text-[13px]">bg-card</code>,{" "}
+        <code className="font-mono text-[13px]">text-muted</code>, <code className="font-mono text-[13px]">border-border</code> …).
+        Nur die Werte der Tokens wechseln über die Klasse <code className="font-mono text-[13px]">.dark</code> auf{" "}
+        <code className="font-mono text-[13px]">&lt;html&gt;</code>.
+      </p>
+
+      <div className="mb-6 overflow-x-auto rounded-xl border border-border bg-card">
+        <table className="w-full min-w-160 border-collapse text-left text-[14px]">
+          <thead>
+            <tr className="border-b border-border bg-surface text-[11px] font-semibold uppercase tracking-[1.5px] text-muted">
+              <th scope="col" className="px-5 py-3 font-semibold">Token</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Hell</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Dunkel</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Einsatz</th>
+            </tr>
+          </thead>
+          <tbody>
+            {THEME_TOKENS.map((t) => (
+              <tr key={t.token} className="border-b border-border last:border-b-0">
+                <td className="px-5 py-3 font-mono text-[13px] text-foreground">{t.token}</td>
+                <td className="px-5 py-3"><TokenFarbe hex={t.hell} /></td>
+                <td className="px-5 py-3"><TokenFarbe hex={t.dunkel} /></td>
+                <td className="px-5 py-3 text-foreground">{t.einsatz}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="rounded-xl bg-primary-50 p-5 text-[14px] leading-[1.55] text-foreground">
+          <strong>Kontrast geprüft:</strong> Text #e6ebf1 auf #0e141b ≈ 15:1, muted #95a3b3 ≈ 7:1,
+          Akzent #7fb0d8 ≈ 8:1, Weiß auf Button #2871ac ≈ 5:1.
+        </div>
+        <div className="rounded-xl bg-primary-50 p-5 text-[14px] leading-[1.55] text-foreground">
+          <strong>Tiefe statt Schatten:</strong> Karten werden im Dunkeln heller als der Grund
+          (#151d27 auf #0e141b); Schatten nur bei Overlays.
+        </div>
+      </div>
+    </>
+  );
+}
+
 /**
  * Nummerierte Abschnittsüberschrift (z.B. "01 — Farbwerte") für den Styleguide.
  *
@@ -191,9 +290,15 @@ export default function DesignSystemPage() {
           <SwatchGrid title="Warning" swatches={WARNING_SWATCHES} />
         </section>
 
-        {/* 02 — Typografie */}
+        {/* 02 — Light & Dark */}
         <section className="mb-16">
-          <SectionHeading num="02" title="Typografie" />
+          <SectionHeading num="02" title="Light &amp; Dark Mode" />
+          <DarkModeTokens />
+        </section>
+
+        {/* 03 — Typografie */}
+        <section className="mb-16">
+          <SectionHeading num="03" title="Typografie" />
           <div className="mb-6 rounded-xl border border-border bg-white p-8">
             <h1 className="mb-2 text-[36px] font-bold leading-[1.1] tracking-[-1px] text-foreground">
               Heading 1 · text-foreground
@@ -232,9 +337,9 @@ export default function DesignSystemPage() {
           </div>
         </section>
 
-        {/* 03 — Buttons */}
+        {/* 04 — Buttons */}
         <section className="mb-16">
-          <SectionHeading num="03" title="Buttons" />
+          <SectionHeading num="04" title="Buttons" />
           <div className="flex flex-wrap items-center gap-4 rounded-xl border border-border bg-white p-8">
             <button className="rounded-md bg-primary-700 px-6 py-3 text-[14px] font-semibold text-white transition hover:bg-primary-800">
               Primär · bg-primary-700
@@ -293,9 +398,9 @@ export default function DesignSystemPage() {
           </div>
         </section>
 
-        {/* 04 — Status & Badges */}
+        {/* 05 — Status & Badges */}
         <section className="mb-16">
-          <SectionHeading num="04" title="Status &amp; Badges" />
+          <SectionHeading num="05" title="Status &amp; Badges" />
           <div className="grid gap-4 rounded-xl border border-border bg-white p-8 sm:grid-cols-2">
             <div className="flex items-center gap-1.5 text-[12.5px] font-medium text-success-600">
               <span className="h-1.75 w-1.75 rounded-full bg-success-500" />
@@ -357,9 +462,9 @@ export default function DesignSystemPage() {
           </div>
         </section>
 
-        {/* 05 — Meldungen */}
+        {/* 06 — Meldungen */}
         <section className="mb-16">
-          <SectionHeading num="05" title="Meldungen" />
+          <SectionHeading num="06" title="Meldungen" />
           <div className="flex flex-col gap-4">
             <div className="rounded-md border border-success-500/30 bg-success-50 px-5 py-4 text-[13.5px] text-success-600">
               <strong className="font-semibold">Erfolg:</strong> Ihre Buchung ist eingegangen. ·
@@ -372,9 +477,9 @@ export default function DesignSystemPage() {
           </div>
         </section>
 
-        {/* 06 — Formularfelder */}
+        {/* 07 — Formularfelder */}
         <section className="mb-16">
-          <SectionHeading num="06" title="Formularfelder" />
+          <SectionHeading num="07" title="Formularfelder" />
           <div className="mb-4 grid gap-6 rounded-xl border border-border bg-white p-8 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <label className="mb-1.5 block text-[13px] font-medium text-foreground">Standard</label>
@@ -438,9 +543,9 @@ export default function DesignSystemPage() {
           </div>
         </section>
 
-        {/* 07 — Cards */}
+        {/* 08 — Cards */}
         <section className="mb-16">
-          <SectionHeading num="07" title="Cards" />
+          <SectionHeading num="08" title="Cards" />
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
               <div className="bg-surface px-6 py-4">
@@ -477,9 +582,9 @@ export default function DesignSystemPage() {
           </div>
         </section>
 
-        {/* 08 — Vergleich: aktuell (gedeckt) vs. heller/gesättigter */}
+        {/* 09 — Vergleich: aktuell (gedeckt) vs. heller/gesättigter */}
         <section>
-          <SectionHeading num="08" title="Vergleich: aktuell vs. heller" />
+          <SectionHeading num="09" title="Vergleich: aktuell vs. heller" />
           <p className="mb-6 max-w-160 text-[13.5px] leading-[1.6] text-muted">
             Aktuell sind Error/Success bewusst entsättigt, an das gedeckte Primary-Blau angeglichen.
             Zum Vergleich hier die hellere/gesättigtere Alternative (angelehnt an Tailwinds
