@@ -1,7 +1,7 @@
 /**
  * @file layout.tsx
- * @description Root-Layout: umschließt jede Seite mit Header, Footer, Back-to-Top-Button
- * und dem globalen Modal-Kontext.
+ * @description Root-Layout: umschließt jede Seite mit Hinweisleiste, Header, Footer,
+ * Back-to-Top-Button und dem globalen Modal-Kontext.
  * @module app/layout
  * @author Manuel Kübler <mail@softwaredesign-solution.de>
  */
@@ -13,6 +13,8 @@ import { Analytics } from '@vercel/analytics/next';
 import "./globals.css";
 
 import { baseOpenGraph, DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME, SITE_URL } from "@/lib/site";
+import HinweisLeiste from "@/components/hinweis-leiste";
+import HinweisScript from "@/components/hinweis-script";
 import ModalProvider from "@/providers/modal-provider";
 
 import { BackToTopButton } from "./_components/back-to-top-button";
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
  */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: ThemeScript setzt Klasse "dark" und colorScheme auf <html>, bevor React hydriert
+    // suppressHydrationWarning: ThemeScript und HinweisScript setzen Klassen ("dark", "hinweis-aus") und colorScheme auf <html>, bevor React hydriert
     <html
       lang="de"
       className="h-full"
@@ -56,9 +58,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <ThemeScript />
+        <HinweisScript />
       </head>
       <body className="min-h-full bg-background text-foreground">
         
+        <HinweisLeiste />
+
         <Header />
 
         <main>
