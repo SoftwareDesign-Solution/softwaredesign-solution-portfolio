@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Build-Ausgabe von Storybook
+    "storybook-static/**",
   ]),
   {
     plugins: {
