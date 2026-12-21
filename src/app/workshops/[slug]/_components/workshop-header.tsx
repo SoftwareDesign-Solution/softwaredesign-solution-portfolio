@@ -53,7 +53,7 @@ export default function WorkshopHeader(workshop: Workshop) {
                 <StatItem label="Sprache" value={workshop.sprache} />
                 <StatItem
                     label="Nächster Termin"
-                    value={naechsterTermin ? formatDateRange(naechsterTermin.datumVon, naechsterTermin.datumBis) : "In Planung"}
+                    value={naechsterTermin ? formatDateRange(naechsterTermin.datumVon, naechsterTermin.datumBis) : "Nach Absprache"}
                 />
             </dl>
 

@@ -60,7 +60,7 @@ export default function WorkshopZeile({ workshop }: WorkshopZeileProps) {
                 {/* Nächster Termin mit Status */}
                 <span className={`flex w-44 items-center gap-2 text-sm font-semibold ${status ? status.statusTextColor : "text-muted"}`}>
                     <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${status ? status.dotColor : "bg-border-strong"}`} />
-                    {termin ? formatDateRange(termin.datumVon, termin.datumBis) : "In Planung"}
+                    {termin ? formatDateRange(termin.datumVon, termin.datumBis) : "Nach Absprache"}
                 </span>
 
                 {/* Preis */}

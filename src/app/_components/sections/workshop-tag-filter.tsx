@@ -51,7 +51,7 @@ export default function WorkshopTagFilter({ tags, totalCount, activeTag, onFilte
                                 : "border-border-strong bg-card text-foreground hover:border-primary-200 hover:bg-primary-50 hover:text-primary-900"
                         }`}
                     >
-                        {name ?? "Alle"} <span className="opacity-70">({count})</span>
+                        {name ?? "Alle"} <span className="opacity-85">({count})</span>
                     </button>
                 );
             })}

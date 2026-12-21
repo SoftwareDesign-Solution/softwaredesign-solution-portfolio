@@ -22,7 +22,7 @@ interface WorkshopKartenProps {
 }
 
 /**
- * Verlinkte Karten zu den Workshops. Ohne buchbaren Termin steht „In Planung“,
+ * Verlinkte Karten zu den Workshops. Ohne buchbaren Termin steht „Termin nach Absprache“,
  * damit die Karte nicht leer wirkt.
  *
  * @param props - Siehe {@link WorkshopKartenProps}
@@ -52,7 +52,7 @@ export default function WorkshopKarten({ workshops }: WorkshopKartenProps) {
 
             <span className={`mt-4.5 flex items-center gap-2 text-[13.5px] font-semibold ${status ? status.statusTextColor : "text-muted"}`}>
               <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${status ? status.dotColor : "bg-border-strong"}`} />
-              {termin ? `${formatDateRange(termin.datumVon, termin.datumBis)} · ${status!.label}` : "In Planung"}
+              {termin ? `${formatDateRange(termin.datumVon, termin.datumBis)} · ${status!.label}` : "Termin nach Absprache"}
             </span>
 
             <span className="mt-4 flex items-center justify-between border-t border-border pt-3.5 text-sm">

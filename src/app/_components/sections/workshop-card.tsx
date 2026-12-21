@@ -90,8 +90,8 @@ export default function WorkshopCard({ workshop, index, counter }: WorkshopCardP
                         ))
                     ) : (
                         <div className="flex justify-between items-center py-2 px-3 bg-surface rounded-md">
-                            <span className="text-[12px] text-muted font-medium">Aktuell keine Termine geplant.</span>
-                            <span className="text-[11px] text-muted font-semibold">In Planung</span>
+                            <span className="text-[12px] text-muted font-medium">Termin nach Absprache</span>
+                            <span className="text-[11px] text-muted font-semibold">Auch als Inhouse-Schulung</span>
                         </div>
                     )}
 

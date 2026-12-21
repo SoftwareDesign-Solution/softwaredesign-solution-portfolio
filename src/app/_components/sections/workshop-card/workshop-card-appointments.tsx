@@ -1,6 +1,6 @@
 /**
  * @file workshop-card-appointments.tsx
- * @description Termin-Liste innerhalb einer Workshop-Karte, inkl. "keine Termine"-
+ * @description Termin-Liste innerhalb einer Workshop-Karte, inkl. "Termin nach Absprache"-
  * Hinweis und Zusammenfassung weiterer Termine.
  * @module app/_components/sections/workshop-card/workshop-card-appointments
  * @author Manuel Kübler <mail@softwaredesign-solution.de>
@@ -54,11 +54,11 @@ export default function WorkshopCardAppointments({
                 ) : (
                     <div className="flex items-center justify-between rounded-md bg-surface px-3 py-2">
                         <span className="text-xs font-medium text-muted">
-                            Aktuell keine Termine geplant.
+                            Termin nach Absprache
                         </span>
 
                         <span className="text-[11px] font-semibold text-muted">
-                            In Planung
+                            Auch als Inhouse-Schulung
                         </span>
                     </div>
                 )}

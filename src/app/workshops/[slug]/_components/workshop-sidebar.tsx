@@ -78,7 +78,7 @@ export default function WorkshopSidebar(workshop: Workshop) {
                       ))
                   ) : (
                       <div className="rounded-md bg-surface px-3 py-2.5 text-[13px] text-muted">
-                          Aktuell keine Termine geplant.
+                          Termin nach Absprache – auch als Inhouse-Schulung. Fordern Sie einfach ein unverbindliches Angebot an.
                       </div>
                   )}
               </div>

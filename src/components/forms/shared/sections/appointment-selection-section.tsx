@@ -10,6 +10,7 @@
 
 import { Controller, useFormContext, useFormState, useWatch } from "react-hook-form";
 
+// import { emitTerminSelected } from "@/lib/modal-events";
 import { TerminFormData } from "@/schemas/shared/termin.schema";
 import { Termin } from "@/types/termin";
 import { formatDateRange } from "@/utils/format-date-range";
@@ -99,9 +100,9 @@ export default function AppointmentSelectionSection({
 
             {(!termine || termine.length === 0) && (
                 <div className="text-[13px] text-muted py-2.5 px-3 bg-surface rounded-md mb-2.5">
-                    Aktuell sind keine Termine geplant — Sie können das Angebot trotzdem
-                    unverbindlich anfordern, einen passenden Termin stimmen wir anschließend
-                    gemeinsam ab.
+                    Termin nach Absprache — fordern Sie das Angebot unverbindlich an, einen
+                    passenden Termin stimmen wir anschließend gemeinsam ab, gerne auch als
+                    Inhouse-Schulung.
                 </div>
             )}
 
@@ -110,7 +111,8 @@ export default function AppointmentSelectionSection({
                 control={control}
                 render={({ field }) => (
 
-                    <div className="grid gap-2.5">
+                    // Radio-Gruppe benennen: Screenreader kündigen "Termin, Optionsfeldgruppe" an
+                    <div className="grid gap-2.5" role="radiogroup" aria-label="Termin">
 
                         {termine && termine.map((termin) => {
 
@@ -120,9 +122,10 @@ export default function AppointmentSelectionSection({
                             const status = formatTerminStatus(termin.status);
 
                             return (
+                                // Das Radio selbst ist sr-only – die Karte zeigt den Tastaturfokus per has-[…]-Ring
                                 <label
                                     key={termin.id}
-                                    className={`grid w-full grid-cols-[24px_1fr_auto] items-center gap-3.5 rounded-lg border-[1.5px] px-4 py-3.5 transition-colors ${cardStateClass(checked, disabled)}`}
+                                    className={`grid w-full grid-cols-[24px_1fr_auto] items-center gap-3.5 rounded-lg border-[1.5px] px-4 py-3.5 transition-colors has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-primary-700 has-[input:focus-visible]:ring-offset-2 ${cardStateClass(checked, disabled)}`}
                                 >
                                     
                                     <span className="relative h-4.5 w-4.5 rounded-full border-2 border-primary-700 bg-card">
@@ -172,6 +175,9 @@ export default function AppointmentSelectionSection({
                                                 datumVon: termin.datumVon,
                                                 datumBis: termin.datumBis
                                             })
+
+                                            // Aktive Auswahl melden; wer mitprotokolliert, abonniert das Ereignis
+                                            // emitTerminSelected({ terminId: termin.id });
                                         }}
                                     />
 
@@ -182,7 +188,7 @@ export default function AppointmentSelectionSection({
                         {/* Termin nach Absprache — nur sinnvoll, wenn es überhaupt feste Termine gibt */}
                         {allowFlexibleDate && hasTermine && (
                             <label
-                                className={`grid w-full grid-cols-[24px_1fr] items-center gap-3.5 rounded-lg border-[1.5px] px-4 py-3.5 transition-colors ${cardStateClass(terminNachAbsprache)}`}
+                                className={`grid w-full grid-cols-[24px_1fr] items-center gap-3.5 rounded-lg border-[1.5px] px-4 py-3.5 transition-colors has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-primary-700 has-[input:focus-visible]:ring-offset-2 ${cardStateClass(terminNachAbsprache)}`}
                             >
 
                                 <span className="relative h-4.5 w-4.5 rounded-full border-2 border-primary-700 bg-card">
@@ -209,6 +215,8 @@ export default function AppointmentSelectionSection({
                                         // Zuerst das Flag setzen, damit die erneute Validierung von "termin" schon greift
                                         setValue("terminNachAbsprache", true);
                                         field.onChange(null);
+
+                                        // emitTerminSelected({ terminId: null });
                                     }}
                                 />
 
