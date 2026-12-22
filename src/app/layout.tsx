@@ -8,7 +8,7 @@
 
 import type { Metadata } from "next";
 
-import { Analytics } from '@vercel/analytics/next';
+// import { Analytics } from '@vercel/analytics/next';
 
 import "./globals.css";
 
@@ -22,6 +22,7 @@ import Footer from "./_components/footer";
 import Header from "./_components/header";
 import ModalOpenLogger from "./_components/modal-open-logger";
 import ThemeScript from "./_components/theme-script";
+import VercelAnalytics from "./_components/vercel-analytics";
 
 // Standard-Meta-Tags für alle Seiten, sofern nicht auf Seitenebene überschrieben.
 // Kein `alternates.canonical` und keine `openGraph.url` hier: beides würde an alle Unterseiten
@@ -82,7 +83,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Abonniert „Modal geöffnet“ und „Termin ausgewählt“ und protokolliert beides anonym */}
         <ModalOpenLogger />
 
-        <Analytics />
+        {/* <Analytics /> */}
+
+        <VercelAnalytics />
         
       </body>
     </html>
