@@ -11,6 +11,8 @@ import { useState } from "react";
 
 import type { Workshop } from "@/types/workshop";
 
+import { sortWorkshopsByNextTermin } from "@/utils/sort-workshops-by-next-termin";
+
 import WorkshopTagFilter from "./workshop-tag-filter";
 import WorkshopZeile from "./workshop-zeile";
 
@@ -36,9 +38,12 @@ export default function WorkshopBrowser({ workshops }: WorkshopBrowserProps) {
         count: workshops.filter((workshop) => workshop.tag === name).length,
     }));
 
+    // Workshops mit buchbarem Termin zuerst, nach Datum; die übrigen in redaktioneller Reihenfolge
+    const sortedWorkshops = sortWorkshopsByNextTermin(workshops);
+
     const visibleWorkshops = activeTag
-        ? workshops.filter((workshop) => workshop.tag === activeTag)
-        : workshops;
+        ? sortedWorkshops.filter((workshop) => workshop.tag === activeTag)
+        : sortedWorkshops;
 
     return (
         <>
