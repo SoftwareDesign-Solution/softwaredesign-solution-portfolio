@@ -15,7 +15,7 @@ import Link from "next/link";
 export default function Footer() {
     return (
         <footer className="pt-10 px-12 pb-12 flex justify-between items-center border-t border-border text-sm text-muted flex-wrap gap-6">
-            <div>© 2026 Manuel Kübler - SoftwareDesign-Solution</div>
+            <div>© {new Date().getFullYear()} Manuel Kübler - SoftwareDesign-Solution</div>
             <div className="flex gap-8 flex-wrap">
                 <Link href="/impressum">Impressum</Link>
                 <Link href="/datenschutz">Datenschutz</Link>
