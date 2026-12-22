@@ -97,6 +97,7 @@ export default function HeroSection({ workshops }: HeroSectionProps) {
                             </svg>
                         </Link>
 
+                        {/* Profil-Download vorerst ausgeblendet, bis das PDF bereitsteht
                         <Link
                             href="/anfrage"
                             className="inline-flex items-center gap-2.5 rounded-md bg-surface px-6 py-3.5 text-sm font-semibold text-foreground transition hover:bg-border"
@@ -108,11 +109,14 @@ export default function HeroSection({ workshops }: HeroSectionProps) {
                             </svg>
                             Profil herunterladen
                         </Link>
+                        */}
                     </div>
 
+                    {/*
                     <p className="mt-3.5 text-xs text-muted">
                         PDF · Projekte, Technologien und Werdegang · Stand 11/2026
                     </p>
+                    */}
 
                     <p className="mt-8 font-mono text-xs leading-[1.6] text-accent">
                         .NET · React · Vue.js · Angular · Laravel · Node.js · SAP Business One · coresuite
