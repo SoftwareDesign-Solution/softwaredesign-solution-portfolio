@@ -20,6 +20,7 @@ import ModalProvider from "@/providers/modal-provider";
 import { BackToTopButton } from "./_components/back-to-top-button";
 import Footer from "./_components/footer";
 import Header from "./_components/header";
+import ModalOpenLogger from "./_components/modal-open-logger";
 import ThemeScript from "./_components/theme-script";
 
 // Standard-Meta-Tags für alle Seiten, sofern nicht auf Seitenebene überschrieben.
@@ -77,6 +78,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
 
         <BackToTopButton />
+
+        {/* Abonniert „Modal geöffnet“ und „Termin ausgewählt“ und protokolliert beides anonym */}
+        <ModalOpenLogger />
 
         <Analytics />
         

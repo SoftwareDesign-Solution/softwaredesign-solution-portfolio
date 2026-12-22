@@ -14,11 +14,13 @@ import ActionStatusModal from "@/components/modals/action-status-modal";
 import BookingModal from "@/components/modals/booking-modal";
 import NotificationSignupModal from "@/components/modals/notification-signup-modal";
 import QuoteRequestModal from "@/components/modals/quote-request-modal";
+import { emitFormSubmitted, emitModalOpened, type ModalName } from "@/lib/modal-events";
 import { ActionStatusContent } from "@/types/action-status-content";
 import { Workshop } from "@/types/workshop";
+import { getPreselectedTermin } from "@/utils/get-preselected-termin";
 
 /** Welches der Workshop-Modals gerade aktiv ist (`null` = keines). */
-type ModalType = "booking" | "notification-signup" | "quote-request" | null;
+type ModalType = ModalName | null;
 
 /** Öffentliche API des Modal-Kontexts, über {@link useModal} in Client-Komponenten nutzbar. */
 interface ModalContextValue {
@@ -53,12 +55,35 @@ export default function ModalProvider({ children }: { children: ReactNode }) {
 
     // Öffnet ein Modal für einen bestimmten Workshop und merkt sich diesen,
     // solange irgendein Workshop-Modal sichtbar sein könnte
-    const openModal = (type: ModalType, workshop: Workshop) => {
+    const openModal = (type: ModalName, workshop: Workshop) => {
         setActiveWorkshop(workshop);
         setActiveModal(type);
+
+        // Nur melden, nicht selbst reagieren: Wer sich dafür interessiert (z. B. der
+        // ModalOpenLogger), abonniert das Ereignis über onModalOpened.
+        // Gleiche Vorauswahl wie in Buchungs- und Angebotsformular; das Benachrichtigungs-Modal hat keine Terminauswahl
+        const vorausgewaehlt = type === "notification-signup" ? null : getPreselectedTermin(workshop.termine);
+
+        emitModalOpened({
+            modal: type,
+            pathname: window.location.pathname,
+            vorausgewaehlterTerminId: vorausgewaehlt?.id ?? null,
+            workshopId: workshop.id,
+            workshopSlug: workshop.slug,
+        });
     };
 
     const closeModal = () => setActiveModal(null);
+
+    // Erfolg zusätzlich auf dem Event-Bus melden, damit Abonnenten (z. B. der ModalOpenLogger
+    // für die Web Analytics) den Abschluss zählen können, ohne dass die Formulare davon wissen
+    const handleSuccess = (modal: ModalName) => (content: ActionStatusContent) => {
+        if (activeWorkshop) {
+            emitFormSubmitted({ modal, workshopId: activeWorkshop.id });
+        }
+
+        setActionStatus(content);
+    };
 
     return (
         <ModalContext.Provider
@@ -79,7 +104,7 @@ export default function ModalProvider({ children }: { children: ReactNode }) {
                         workshop={activeWorkshop} 
                         open={activeModal === "booking"} 
                         onClose={closeModal}
-                        onSuccess={setActionStatus}
+                        onSuccess={handleSuccess("booking")}
                         onError={setActionStatus}
                     />
 
@@ -87,7 +112,7 @@ export default function ModalProvider({ children }: { children: ReactNode }) {
                         workshop={activeWorkshop} 
                         open={activeModal === "notification-signup"} 
                         onClose={closeModal}
-                        onSuccess={setActionStatus}
+                        onSuccess={handleSuccess("notification-signup")}
                         onError={setActionStatus}
                     />
 
@@ -95,7 +120,7 @@ export default function ModalProvider({ children }: { children: ReactNode }) {
                         workshop={activeWorkshop}
                         open={activeModal === "quote-request"}
                         onClose={closeModal}
-                        onSuccess={setActionStatus}
+                        onSuccess={handleSuccess("quote-request")}
                         onError={setActionStatus}
                     />
 
