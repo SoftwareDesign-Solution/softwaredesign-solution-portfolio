@@ -10,7 +10,7 @@
 
 import { Controller, useFormContext, useFormState, useWatch } from "react-hook-form";
 
-// import { emitTerminSelected } from "@/lib/modal-events";
+import { emitTerminSelected } from "@/lib/modal-events";
 import { TerminFormData } from "@/schemas/shared/termin.schema";
 import { Termin } from "@/types/termin";
 import { formatDateRange } from "@/utils/format-date-range";
@@ -177,7 +177,7 @@ export default function AppointmentSelectionSection({
                                             })
 
                                             // Aktive Auswahl melden; wer mitprotokolliert, abonniert das Ereignis
-                                            // emitTerminSelected({ terminId: termin.id });
+                                            emitTerminSelected({ terminId: termin.id });
                                         }}
                                     />
 
@@ -216,7 +216,7 @@ export default function AppointmentSelectionSection({
                                         setValue("terminNachAbsprache", true);
                                         field.onChange(null);
 
-                                        // emitTerminSelected({ terminId: null });
+                                        emitTerminSelected({ terminId: null });
                                     }}
                                 />
 

@@ -63,6 +63,18 @@ export default function WorkshopZeile({ workshop }: WorkshopZeileProps) {
                     {termin ? formatDateRange(termin.datumVon, termin.datumBis) : "Nach Absprache"}
                 </span>
 
+                {/* Verworfen: „Remote oder Inhouse“ statt „Nach Absprache“ – passt nicht zur
+                    einheitlichen Bezeichnung auf Karte und Detailseite
+                {termin && status ? (
+                    <span className={`flex w-44 items-center gap-2 text-sm font-semibold ${status.statusTextColor}`}>
+                        <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${status.dotColor}`} />
+                        {formatDateRange(termin.datumVon, termin.datumBis)}
+                    </span>
+                ) : (
+                    <span className="w-44 text-sm text-muted">Remote oder Inhouse</span>
+                )}
+                */}
+
                 {/* Preis */}
                 <span className="w-26 text-right text-sm">
                     {preis > 0 ? (
