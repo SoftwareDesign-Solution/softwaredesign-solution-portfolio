@@ -140,7 +140,8 @@ export default async function ReferenzDetailPage({ params }: ReferenzDetailPageP
         <div className="mx-auto max-w-page px-6 pb-10 pt-10">
           <BackLink />
 
-          <ProjectHero kunde={kunde.name} titel={projekt.titel} beschreibung={projekt.beschreibung} ctaText={projekt.ctaText} />
+          {/* <ProjectHero kunde={kunde.name} titel={projekt.titel} beschreibung={projekt.beschreibung} ctaText={projekt.ctaText} /> */}
+          <ProjectHero kunde={kunde.name} titel={projekt.titel} beschreibung={projekt.beschreibung} ctaText={projekt.ctaText} github={projekt.github} />
 
           <FactList fakten={fakten} />
         </div>
